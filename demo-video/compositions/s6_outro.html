@@ -1,0 +1,144 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f6f3ec;
+      font-family: "Inter", sans-serif;
+    }
+    .s6-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 100px;
+      text-align: center;
+    }
+    .s6-claim {
+      font-family: "Outfit", sans-serif;
+      font-size: 74px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: #1a2621;
+      max-width: 1260px;
+    }
+    .s6-lockup {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 34px;
+      margin-bottom: 30px;
+    }
+    .s6-mark {
+      width: 146px;
+      height: 146px;
+      border-radius: 36px;
+      background: #0f5c4d;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-family: "Outfit", sans-serif;
+      font-size: 94px;
+      font-weight: 800;
+      box-shadow: 0 24px 55px rgba(15, 92, 77, 0.28);
+    }
+    .s6-wordmark {
+      font-family: "Outfit", sans-serif;
+      font-size: 118px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #1a2621;
+    }
+    .s6-sub {
+      font-family: "Space Mono", monospace;
+      font-size: 32px;
+      font-weight: 700;
+      color: #0f5c4d;
+      letter-spacing: 0.05em;
+      margin-bottom: 34px;
+    }
+    .s6-cta {
+      background: #0f5c4d;
+      color: #ffffff;
+      padding: 20px 44px;
+      border-radius: 999px;
+      font-family: "Outfit", sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      box-shadow: 0 18px 42px rgba(15, 92, 77, 0.22);
+    }
+  </style>
+
+  <div id="root" data-composition-id="s6_outro" data-width="1920" data-height="1080">
+    <!-- Claim Line -->
+    <div id="s6-claim-clip" class="clip" data-start="0" data-duration="2.05" data-track-index="1" style="position:absolute; inset:0; z-index:2;">
+      <div class="s6-center">
+        <div class="s6-claim" id="s6-claim">
+          AI that speaks your<br />parents' language.
+        </div>
+      </div>
+    </div>
+
+    <!-- Brand Lockup End Card -->
+    <div id="s6-end-clip" class="clip" data-start="1.75" data-duration="4.95" data-track-index="2" data-beat="end-card" data-hold style="position:absolute; inset:0; z-index:3;">
+      <div class="s6-center">
+        <div class="s6-lockup">
+          <div class="s6-mark" id="s6-mark">B</div>
+          <div class="s6-wordmark" id="s6-wordmark" data-var-text="brandName">Call Birbal</div>
+        </div>
+        <div class="s6-sub" id="s6-sub" data-var-text="tagline">Kannada · Hindi · English</div>
+        <div class="s6-cta" id="s6-cta">No apps to learn. Just one phone call.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Claim in & crisp exit
+    tl.fromTo(
+      "#s6-claim",
+      { opacity: 0, filter: "blur(8px)", y: 18 },
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.42, ease: "expo.out" },
+      0.08
+    );
+    tl.fromTo(
+      "#s6-claim",
+      { opacity: 1, filter: "blur(0px)" },
+      { opacity: 0, filter: "blur(10px)", duration: 0.28, ease: "power3.in", immediateRender: false },
+      1.68
+    );
+
+    // Emblem performs in, wordmark wipes beside it, CTA lands and holds >= 2.5s
+    tl.fromTo(
+      "#s6-mark",
+      { opacity: 0, scale: 0.55, rotation: -12 },
+      { opacity: 1, scale: 1.0, rotation: 0, duration: 0.48, ease: "back.out(1.4)" },
+      1.85
+    );
+    tl.fromTo(
+      "#s6-wordmark",
+      { opacity: 0, clipPath: "inset(0% 100% 0% 0%)" },
+      { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "expo.out" },
+      2.12
+    );
+    tl.fromTo(
+      "#s6-sub",
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" },
+      2.48
+    );
+    tl.fromTo(
+      "#s6-cta",
+      { opacity: 0, y: 18 },
+      { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" },
+      2.72
+    );
+
+    window.__timelines["s6_outro"] = tl;
+  </script>
+</template>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"brandName","type":"string","label":"Brand Name","default":"Call Birbal"},
+    {"id":"tagline","type":"string","label":"Hero Claim","default":"AI that speaks your parents\u0027 language."},
+    {"id":"ctaText","type":"string","label":"Call to Action","default":"No apps. Just one phone call."},
+    {"id":"dosageWrong","type":"string","label":"Wrong Dosage","default":"50 mg"},
+    {"id":"dosageRight","type":"string","label":"Verified Dosage","default":"5 mg"},
+    {"id":"reminderTime","type":"string","label":"Reminder Time","default":"08:30"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Call Birbal — 5 mg, Never 50.</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg-ivory: #f6f3ec;
+        --birbal-teal: #0f5c4d;
+        --ink: #1a2621;
+        --muted: #4e6058;
+        --dose-yellow: #fff3b0;
+        --safety-amber: #c96f2d;
+        --hazard-crimson: #8f1d1d;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg-ivory);
+        font-family: "Inter", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg-ivory);
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="39.2"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <!-- Scene Sub-compositions -->
+      <div
+        id="s1_hook"
+        class="scene-host"
+        data-composition-id="s1_hook"
+        data-composition-src="compositions/s1_hook.html"
+        data-start="0"
+        data-duration="5.6"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1"
+      ></div>
+
+      <div
+        id="s2_verify"
+        class="scene-host"
+        data-composition-id="s2_verify"
+        data-composition-src="compositions/s2_verify.html"
+        data-start="5.6"
+        data-duration="5.8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 2"
+      ></div>
+
+      <div
+        id="s3_call"
+        class="scene-host"
+        data-composition-id="s3_call"
+        data-composition-src="compositions/s3_call.html"
+        data-start="11.4"
+        data-duration="6.1"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 3"
+      ></div>
+
+      <div
+        id="s4_proof"
+        class="scene-host"
+        data-composition-id="s4_proof"
+        data-composition-src="compositions/s4_proof.html"
+        data-start="17.5"
+        data-duration="8.3"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 4"
+      ></div>
+
+      <div
+        id="s5_reminder"
+        class="scene-host"
+        data-composition-id="s5_reminder"
+        data-composition-src="compositions/s5_reminder.html"
+        data-start="25.8"
+        data-duration="6.8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 5"
+      ></div>
+
+      <div
+        id="s6_outro"
+        class="scene-host"
+        data-composition-id="s6_outro"
+        data-composition-src="compositions/s6_outro.html"
+        data-start="32.6"
+        data-duration="6.6"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 6"
+      ></div>
+
+      <!-- Sarvam Bulbul v3 Voiceover Track -->
+      <audio
+        id="vo_1_hook"
+        src="assets/voice/vo_1_hook.wav"
+        data-start="0.45"
+        data-duration="4.802"
+        data-volume="0.96"
+        data-track-index="2"
+      ></audio>
+      <audio
+        id="vo_2_verify"
+        src="assets/voice/vo_2_verify.wav"
+        data-start="5.85"
+        data-duration="4.966"
+        data-volume="0.96"
+        data-track-index="2"
+      ></audio>
+      <audio
+        id="vo_3_call"
+        src="assets/voice/vo_3_call.wav"
+        data-start="11.65"
+        data-duration="5.146"
+        data-volume="0.96"
+        data-track-index="2"
+      ></audio>
+      <audio
+        id="vo_4_proof"
+        src="assets/voice/vo_4_proof.wav"
+        data-start="17.70"
+        data-duration="7.598"
+        data-volume="0.96"
+        data-track-index="2"
+      ></audio>
+      <audio
+        id="vo_5_reminder"
+        src="assets/voice/vo_5_reminder.wav"
+        data-start="26.05"
+        data-duration="5.839"
+        data-volume="0.96"
+        data-track-index="2"
+      ></audio>
+      <audio
+        id="vo_6_outro"
+        src="assets/voice/vo_6_outro.wav"
+        data-start="32.85"
+        data-duration="3.844"
+        data-volume="0.96"
+        data-track-index="2"
+      ></audio>
+
+      <!-- Action-aligned SFX (peaks placed 1 frame = +0.033s after visual hit) -->
+      <audio
+        id="sfx_s1_slot_pop"
+        src="assets/sfx/pop.mp3"
+        data-start="1.39"
+        data-duration="0.72"
+        data-volume="0.44"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx_s1_expand"
+        src="assets/sfx/whoosh.mp3"
+        data-start="2.22"
+        data-duration="0.575"
+        data-volume="0.34"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx_s2_click"
+        src="assets/sfx/click.mp3"
+        data-start="9.51"
+        data-duration="0.366"
+        data-volume="0.52"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx_s2_verified"
+        src="assets/sfx/pop.mp3"
+        data-start="9.56"
+        data-duration="0.72"
+        data-volume="0.42"
+        data-track-index="4"
+      ></audio>
+      <audio
+        id="sfx_s3_dose"
+        src="assets/sfx/pop.mp3"
+        data-start="14.46"
+        data-duration="0.72"
+        data-volume="0.40"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx_s4_flood_teal"
+        src="assets/sfx/whoosh.mp3"
+        data-start="20.12"
+        data-duration="0.575"
+        data-volume="0.32"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx_s4_flood_red"
+        src="assets/sfx/whoosh.mp3"
+        data-start="22.82"
+        data-duration="0.575"
+        data-volume="0.36"
+        data-track-index="4"
+      ></audio>
+      <audio
+        id="sfx_s4_shield"
+        src="assets/sfx/pop.mp3"
+        data-start="23.36"
+        data-duration="0.72"
+        data-volume="0.48"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx_s5_flip_click"
+        src="assets/sfx/click.mp3"
+        data-start="26.81"
+        data-duration="0.366"
+        data-volume="0.48"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx_s5_chime"
+        src="assets/sfx/chime.mp3"
+        data-start="26.72"
+        data-duration="2.456"
+        data-volume="0.34"
+        data-track-index="4"
+      ></audio>
+      <audio
+        id="sfx_s6_click"
+        src="assets/sfx/click.mp3"
+        data-start="33.76"
+        data-duration="0.366"
+        data-volume="0.46"
+        data-track-index="3"
+      ></audio>
+      <audio
+        id="sfx_s6_fill_chime"
+        src="assets/sfx/chime.mp3"
+        data-start="33.90"
+        data-duration="2.456"
+        data-volume="0.34"
+        data-track-index="4"
+      ></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,229 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f6f3ec;
+      font-family: "Inter", sans-serif;
+    }
+    .s2-label-bar {
+      position: absolute;
+      left: 96px;
+      top: 48px;
+      right: 96px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 8;
+    }
+    .s2-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #1a2621;
+    }
+    .s2-status-pill {
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 28px;
+      font-weight: 700;
+      background: #fdf1e3;
+      color: #9e4b10;
+      border: 2px solid #ebcfa8;
+    }
+    .s2-status-verified {
+      position: absolute;
+      right: 96px;
+      top: 48px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 28px;
+      font-weight: 700;
+      background: #e6f4ee;
+      color: #0f5c4d;
+      border: 2px solid #b5decb;
+      z-index: 9;
+    }
+    .s2-window {
+      position: absolute;
+      left: 96px;
+      top: 132px;
+      width: 1728px;
+      height: 878px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid #dfd8ca;
+      background: #ffffff;
+      box-shadow: 0 28px 70px rgba(26, 38, 33, 0.16);
+      z-index: 3;
+    }
+    .s2-screen {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .s2-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 68px;
+      height: 68px;
+      z-index: 12;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.28));
+    }
+    .s2-caption-bar {
+      position: absolute;
+      left: 96px;
+      bottom: 42px;
+      background: #1a2621;
+      color: #ffffff;
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-size: 30px;
+      font-weight: 600;
+      z-index: 10;
+    }
+    .s2-caption-bar .hl {
+      background: #fff3b0;
+      color: #1a2621;
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-family: "Space Mono", monospace;
+      font-weight: 700;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2_verify" data-width="1920" data-height="1080">
+    <!-- Top Context Header -->
+    <div id="s2-header" class="clip" data-start="0" data-duration="7.55" data-track-index="1" style="position:absolute; inset:0; z-index:8;">
+      <div class="s2-label-bar">
+        <div class="s2-title" id="s2-title">Verify once in the Caretaker Portal</div>
+        <div class="s2-status-pill" id="s2-draft-badge">Draft — hidden from voice AI</div>
+      </div>
+      <div class="s2-status-verified" id="s2-verified-badge">Verified Ground Truth ✓</div>
+    </div>
+
+    <!-- Real UI Window (Draft Review -> Verified Vault) -->
+    <div id="s2-win-clip" class="clip" data-start="0" data-duration="7.55" data-track-index="2" data-beat="verify-draft" style="position:absolute; inset:0; z-index:3;">
+      <div class="s2-window" id="s2-window-inner">
+        <img id="s2-draft-img" class="s2-screen" src="assets/ui/portal_draft_review.png" alt="Real Birbal Caretaker Portal draft review screen" />
+        <img id="s2-verified-img" class="s2-screen" src="assets/ui/portal_verified_vault.png" alt="Real Birbal Caretaker Portal verified vault screen" style="opacity: 0;" />
+      </div>
+    </div>
+
+    <!-- Bold 68px Cursor Clicking "Approve as Ground Truth" -->
+    <div id="s2-cursor-clip" class="clip" data-start="1.6" data-duration="3.6" data-track-index="3" data-beat="verify-click" data-layout-allow-overlap style="position:absolute; inset:0; z-index:12;">
+      <svg class="s2-cursor" id="s2-cursor" viewBox="0 0 64 64" fill="none">
+        <path d="M12 6L52 34L33 37L42 56L33 60L24 41L12 52V6Z" fill="#1A2621" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" />
+      </svg>
+    </div>
+
+    <div id="s2-cap-clip" class="clip" data-start="4.35" data-duration="3.15" data-track-index="4" data-beat="verify-done" style="position:absolute; inset:0; z-index:10;">
+      <div class="s2-caption-bar" id="s2-caption">
+        Approved verbatim: <span class="hl">5 mg</span> locked for Birbal
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Window lands cleanly from slight overshoot
+    tl.fromTo(
+      "#s2-window-inner",
+      { opacity: 0, scale: 1.05, y: 26 },
+      { opacity: 1, scale: 1.0, y: 0, duration: 0.5, ease: "expo.out" },
+      0
+    );
+    tl.fromTo(
+      "#s2-title",
+      { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" },
+      0.08
+    );
+    tl.fromTo(
+      "#s2-draft-badge",
+      { opacity: 0, scale: 0.85 },
+      { opacity: 1, scale: 1.0, duration: 0.35, ease: "back.out(1.4)" },
+      0.22
+    );
+
+    // Subtle punch-in toward Approve button (lower-left of draft card)
+    tl.fromTo(
+      "#s2-draft-img",
+      { scale: 1.0, x: 0, y: 0 },
+      { scale: 1.24, x: 110, y: -95, duration: 1.4, ease: "power2.inOut" },
+      2.0
+    );
+
+    // Cursor glides in from bottom-right directly onto "Approve as Ground Truth" button
+    tl.fromTo(
+      "#s2-cursor",
+      { x: 1380, y: 900, opacity: 0, scale: 1.0 },
+      { x: 325, y: 922, opacity: 1, scale: 1.0, duration: 1.15, ease: "power2.inOut" },
+      2.1
+    );
+    // Real tactile click rebound
+    tl.fromTo(
+      "#s2-cursor",
+      { scale: 1.0 },
+      { scale: 0.78, duration: 0.1, ease: "power3.in", immediateRender: false },
+      3.82
+    );
+    tl.fromTo(
+      "#s2-cursor",
+      { scale: 0.78 },
+      { scale: 1.0, duration: 0.16, ease: "back.out(1.6)", immediateRender: false },
+      3.92
+    );
+
+    // Morph to real verified vault screenshot on the click
+    tl.fromTo(
+      "#s2-draft-badge",
+      { opacity: 1 },
+      { opacity: 0, duration: 0.18, ease: "power3.in", immediateRender: false },
+      3.95
+    );
+    tl.fromTo(
+      "#s2-verified-badge",
+      { opacity: 0, scale: 0.75 },
+      { opacity: 1, scale: 1.0, duration: 0.35, ease: "back.out(1.4)" },
+      4.05
+    );
+    tl.fromTo(
+      "#s2-draft-img",
+      { opacity: 1, filter: "blur(0px)" },
+      { opacity: 0, filter: "blur(8px)", duration: 0.28, ease: "power2.inOut", immediateRender: false },
+      3.95
+    );
+    tl.fromTo(
+      "#s2-verified-img",
+      { opacity: 0, scale: 1.1, y: -40 },
+      { opacity: 1, scale: 1.0, y: -15, duration: 0.55, ease: "expo.out" },
+      4.02
+    );
+    tl.fromTo(
+      "#s2-cursor",
+      { opacity: 1 },
+      { opacity: 0, duration: 0.25, ease: "power3.in", immediateRender: false },
+      4.3
+    );
+
+    // Bottom proof caption
+    tl.fromTo(
+      "#s2-caption",
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" },
+      4.4
+    );
+
+    window.__timelines["s2_verify"] = tl;
+  </script>
+</template>

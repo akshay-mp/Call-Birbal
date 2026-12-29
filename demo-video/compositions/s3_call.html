@@ -1,0 +1,224 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0f5c4d;
+      font-family: "Inter", sans-serif;
+    }
+    .s3-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: left center;
+      display: block;
+    }
+    .s3-right-wash {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(15, 92, 77, 0.0) 0%,
+        rgba(15, 92, 77, 0.14) 36%,
+        rgba(15, 92, 77, 0.88) 54%,
+        rgba(12, 71, 59, 0.96) 100%
+      );
+      pointer-events: none;
+    }
+    .s3-stage {
+      position: absolute;
+      left: 920px;
+      top: 150px;
+      width: 890px;
+      z-index: 5;
+      color: #ffffff;
+    }
+    .s3-kicker {
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff3b0;
+      letter-spacing: 0.05em;
+      margin-bottom: 20px;
+    }
+    .s3-headline {
+      font-family: "Outfit", sans-serif;
+      font-size: 78px;
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      margin-bottom: 42px;
+    }
+    .s3-wave-card {
+      background: rgba(255, 255, 255, 0.11);
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      border-radius: 24px;
+      padding: 28px 34px;
+      margin-bottom: 30px;
+    }
+    .s3-wave-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 76px;
+      margin-bottom: 14px;
+    }
+    .s3-bar {
+      width: 14px;
+      height: 70px;
+      border-radius: 999px;
+      background: #fff3b0;
+      transform-origin: center center;
+    }
+    .s3-lang {
+      font-size: 28px;
+      font-weight: 600;
+      color: #e6f4ee;
+    }
+    .s3-quote-card {
+      background: #ffffff;
+      color: #1a2621;
+      border-radius: 24px;
+      padding: 34px 38px;
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.28);
+    }
+    .s3-quote-label {
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #0f5c4d;
+      margin-bottom: 12px;
+    }
+    .s3-quote-text {
+      font-family: "Outfit", sans-serif;
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #1a2621;
+    }
+    .s3-hl {
+      background: #fff3b0;
+      padding: 2px 12px;
+      border-radius: 10px;
+      font-family: "Space Mono", monospace;
+      font-weight: 700;
+      color: #1a2621;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s3_call" data-width="1920" data-height="1080">
+    <div id="s3-bg" class="clip" data-start="0" data-duration="10.2" data-track-index="1" style="position:absolute; inset:0; z-index:1;">
+      <img id="s3-photo" class="s3-photo" src="assets/images/elder_phone_call.jpg" alt="Smiling grandmother on a simple phone call" />
+      <div class="s3-right-wash"></div>
+    </div>
+
+    <div id="s3-content" class="clip" data-start="0.2" data-duration="9.9" data-track-index="2" data-beat="live-call" style="position:absolute; inset:0; z-index:5;">
+      <div class="s3-stage">
+        <div class="s3-kicker" id="s3-kicker">VERIFIED IN 1 SECOND</div>
+        <h2 class="s3-headline" id="s3-headline">No apps.<br />Just a phone call.</h2>
+
+        <div class="s3-wave-card" id="s3-wave-card">
+          <div class="s3-wave-row" id="s3-bars">
+            <div class="s3-bar"></div><div class="s3-bar"></div><div class="s3-bar"></div><div class="s3-bar"></div>
+            <div class="s3-bar"></div><div class="s3-bar"></div><div class="s3-bar"></div><div class="s3-bar"></div>
+            <div class="s3-bar"></div><div class="s3-bar"></div><div class="s3-bar"></div><div class="s3-bar"></div>
+            <div class="s3-bar"></div><div class="s3-bar"></div><div class="s3-bar"></div><div class="s3-bar"></div>
+            <div class="s3-bar"></div><div class="s3-bar"></div><div class="s3-bar"></div><div class="s3-bar"></div>
+          </div>
+          <div class="s3-lang">Birbal speaking · Kannada · Hindi · English</div>
+        </div>
+
+        <div class="s3-quote-card" id="s3-quote">
+          <div class="s3-quote-label">VERBATIM FROM DR. RAO'S PRESCRIPTION</div>
+          <div class="s3-quote-text">
+            "Tab Amlong <span class="s3-hl" id="s3-hl">5 mg</span> once daily after breakfast."
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Subtle documentary push on grandmother photo
+    tl.fromTo(
+      "#s3-photo",
+      { scale: 1.04, x: -20 },
+      { scale: 1.0, x: 0, duration: 9.8, ease: "power2.inOut" },
+      0
+    );
+
+    tl.fromTo(
+      "#s3-kicker",
+      { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.32, ease: "expo.out" },
+      0.22
+    );
+    tl.fromTo(
+      "#s3-headline",
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" },
+      0.34
+    );
+    tl.fromTo(
+      "#s3-wave-card",
+      { opacity: 0, scale: 0.96, y: 20 },
+      { opacity: 1, scale: 1.0, y: 0, duration: 0.45, ease: "expo.out" },
+      0.85
+    );
+
+    // Deterministic voice waveform bars driven directly by timeline progress
+    const barEls = Array.from(document.querySelectorAll("#s3-bars .s3-bar"));
+    const waveState = { t: 0 };
+    tl.fromTo(
+      waveState,
+      { t: 0 },
+      {
+        t: 9.6,
+        duration: 9.6,
+        ease: "none",
+        onUpdate: () => {
+          const t = waveState.t;
+          barEls.forEach((el, i) => {
+            const amp =
+              0.24 +
+              0.68 *
+                Math.abs(
+                  Math.sin(t * 4.8 + i * 0.52) *
+                    Math.cos(t * 2.1 - i * 0.27)
+                );
+            el.style.transform = `scaleY(${amp.toFixed(3)})`;
+          });
+        },
+      },
+      0.3
+    );
+
+    // Verbatim answer card arrives when narrator speaks the prescription
+    tl.fromTo(
+      "#s3-quote",
+      { opacity: 0, y: 36, scale: 0.96 },
+      { opacity: 1, y: 0, scale: 1.0, duration: 0.5, ease: "expo.out" },
+      4.6
+    );
+    tl.fromTo(
+      "#s3-hl",
+      { scale: 1.0 },
+      { scale: 1.12, duration: 0.16, ease: "back.out(1.6)" },
+      6.32
+    );
+    tl.fromTo(
+      "#s3-hl",
+      { scale: 1.12 },
+      { scale: 1.0, duration: 0.22, ease: "power2.out", immediateRender: false },
+      6.48
+    );
+
+    window.__timelines["s3_call"] = tl;
+  </script>
+</template>

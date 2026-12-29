@@ -1,0 +1,11 @@
+{
+  "speaker": "shubh",
+  "durations": {
+    "vo_1_hook": 4.802,
+    "vo_2_verify": 4.966,
+    "vo_3_call": 5.146,
+    "vo_4_proof": 7.598,
+    "vo_5_reminder": 5.839,
+    "vo_6_outro": 3.844
+  }
+}

@@ -1,0 +1,303 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #f6f3ec;
+      font-family: "Inter", sans-serif;
+    }
+    .s1-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 38px;
+      z-index: 2;
+    }
+    .s1-eyebrow {
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #c96f2d;
+    }
+    .s1-reel-wrap {
+      position: relative;
+      width: 920px;
+      height: 270px;
+      border-radius: 36px;
+      background: #ffffff;
+      border: 4px solid #dfd8ca;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(26, 38, 33, 0.1);
+    }
+    .s1-pill-fill {
+      position: absolute;
+      inset: 0;
+      background: #fff3b0;
+      z-index: 1;
+      opacity: 0;
+    }
+    .s1-reel-track {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 540px;
+    }
+    .s1-reel-row {
+      width: 100%;
+      height: 270px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      font-family: "Space Mono", monospace;
+      font-size: 168px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .s1-wrong {
+      color: #c96f2d;
+      position: relative;
+    }
+    .s1-right {
+      color: #1a2621;
+    }
+    .s1-strike {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      top: 130px;
+      height: 14px;
+      border-radius: 999px;
+      background: #8f1d1d;
+      transform-origin: left center;
+      z-index: 4;
+    }
+    .s1-headline {
+      display: flex;
+      gap: 18px;
+      font-family: "Outfit", sans-serif;
+      font-size: 74px;
+      font-weight: 700;
+      color: #1a2621;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+    .s1-word {
+      display: inline-block;
+    }
+    .s1-cinema-world {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      background: #f6f3ec;
+      display: flex;
+      opacity: 0;
+    }
+    .s1-video-box {
+      position: relative;
+      width: 1180px;
+      height: 1080px;
+      overflow: hidden;
+      background: #1a2621;
+    }
+    .s1-video-el {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .s1-video-scrim {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 160px;
+      background: linear-gradient(90deg, rgba(246, 243, 236, 0) 0%, #f6f3ec 100%);
+      z-index: 2;
+    }
+    .s1-side-copy {
+      width: 740px;
+      height: 1080px;
+      padding: 130px 110px 130px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+      background: #f6f3ec;
+    }
+    .s1-side-kicker {
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #0f5c4d;
+    }
+    .s1-side-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 92px;
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      color: #1a2621;
+    }
+    .s1-side-sub {
+      font-size: 36px;
+      line-height: 1.38;
+      color: #4e6058;
+      font-weight: 500;
+    }
+    .s1-dose-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      align-self: flex-start;
+      padding: 16px 30px;
+      border-radius: 18px;
+      background: #fff3b0;
+      border: 2px solid #e7d16c;
+      font-family: "Space Mono", monospace;
+      font-size: 32px;
+      font-weight: 700;
+      color: #1a2621;
+    }
+    .s1-expand-pill {
+      position: absolute;
+      left: 500px;
+      top: 405px;
+      width: 920px;
+      height: 270px;
+      border-radius: 36px;
+      background: #fff3b0;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="s1_hook"
+    data-start="0"
+    data-duration="5.6"
+    data-width="1920"
+    data-height="1080"
+  >
+    <div id="s1-stage" class="s1-stage">
+      <div id="s1-eyebrow" class="s1-eyebrow">Medication safety check</div>
+
+      <div id="s1-reel-wrap" class="s1-reel-wrap" data-layout-allow-overflow>
+        <div id="s1-pill-fill" class="s1-pill-fill"></div>
+        <div id="s1-strike" class="s1-strike"></div>
+        <div id="s1-reel-track" class="s1-reel-track" data-layout-allow-overflow>
+          <div class="s1-reel-row s1-wrong" data-var-text="dosageWrong" data-layout-allow-occlusion>50 mg</div>
+          <div class="s1-reel-row s1-right" data-var-text="dosageRight" data-layout-allow-occlusion>5 mg</div>
+        </div>
+      </div>
+
+      <div id="s1-headline" class="s1-headline">
+        <span class="s1-word">One</span>
+        <span class="s1-word">wrong</span>
+        <span class="s1-word">digit</span>
+        <span class="s1-word">isn't</span>
+        <span class="s1-word">a</span>
+        <span class="s1-word">typo.</span>
+      </div>
+    </div>
+
+    <div id="s1-expand-pill" class="s1-expand-pill" data-layout-allow-overflow></div>
+
+    <div id="s1-cinema-world" class="s1-cinema-world" data-layout-allow-overlap>
+      <div class="s1-video-box">
+        <video
+          id="s1-vid"
+          class="clip s1-video-el"
+          src="assets/video/amma_prescription.mp4"
+          data-start="0"
+          data-duration="5.6"
+          muted
+          playsinline
+          preload="auto"
+        ></video>
+        <div class="s1-video-scrim"></div>
+      </div>
+      <div class="s1-side-copy">
+        <div class="s1-side-kicker">Call Birbal</div>
+        <h2 class="s1-side-title">No apps.<br />No logins.</h2>
+        <p class="s1-side-sub">Parents shouldn't need ten screens just to read one prescription.</p>
+        <div class="s1-dose-chip">Tab Amlong 5 mg</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // Initial states (frame 0 already bold and legible for social thumbnails!)
+      gsap.set("#s1-strike", { scaleX: 0 });
+      gsap.set("#s1-reel-track", { y: 0 });
+      gsap.set("#s1-eyebrow", { opacity: 1 });
+      gsap.set("#s1-reel-wrap", { opacity: 1, scale: 1 });
+      gsap.set(".s1-word", { opacity: 0, filter: "blur(6px)" });
+      gsap.set("#s1-cinema-world", { opacity: 0 });
+      gsap.set("#s1-expand-pill", { opacity: 0, scale: 1 });
+      gsap.set(".s1-side-copy > *", { opacity: 0, filter: "blur(6px)" });
+
+      // 0.04s: Subtle snap arrival on already-visible frame 0 hero
+      tl.fromTo(
+        "#s1-reel-wrap",
+        { scale: 0.96 },
+        { scale: 1, duration: 0.24, ease: "expo.out", immediateRender: false },
+        0.04
+      );
+
+      // 0.45s: Word-by-word blur-in headline
+      tl.to(
+        ".s1-word",
+        { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.068, ease: "power3.out" },
+        0.45
+      );
+
+      // 0.78s: Crimson strike slashes 50 mg
+      tl.to("#s1-strike", { scaleX: 1, duration: 0.24, ease: "power4.out" }, 0.78);
+
+      // 1.08s: Slot-machine roll 50 mg -> 5 mg + yellow highlight flood
+      tl.to("#s1-strike", { opacity: 0, duration: 0.12, ease: "power2.in" }, 1.04);
+      tl.to("#s1-reel-track", { y: -270, duration: 0.38, ease: "back.out(1.25)" }, 1.08);
+      tl.to("#s1-pill-fill", { opacity: 1, duration: 0.26, ease: "power2.out" }, 1.18);
+
+      // 2.15s: Object becomes the world — #FFF3B0 pill expands to reveal live cinema
+      tl.to("#s1-expand-pill", { opacity: 1, duration: 0.08 }, 2.12);
+      tl.fromTo(
+        "#s1-expand-pill",
+        { scale: 1, borderRadius: "36px" },
+        { scale: 5.0, borderRadius: "0px", duration: 0.56, ease: "power2.inOut", immediateRender: false },
+        2.15
+      );
+      tl.to("#s1-stage", { opacity: 0, filter: "blur(14px)", duration: 0.28, ease: "power2.in" }, 2.16);
+      tl.to("#s1-cinema-world", { opacity: 1, duration: 0.28, ease: "power2.out" }, 2.38);
+      tl.to("#s1-expand-pill", { opacity: 0, duration: 0.22, ease: "power2.out" }, 2.52);
+
+      // Side copy lands cleanly and stays dead still
+      tl.to(
+        ".s1-side-copy > *",
+        { opacity: 1, filter: "blur(0px)", duration: 0.22, stagger: 0.08, ease: "power4.out" },
+        2.62
+      );
+
+      // Clean hold through 5.6s
+      window.__timelines["s1_hook"] = tl;
+    })();
+  </script>
+</template>

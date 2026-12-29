@@ -1,0 +1,364 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #f6f3ec;
+      font-family: "Inter", sans-serif;
+    }
+    .s2-establish {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      padding: 64px 72px;
+      gap: 38px;
+      align-items: center;
+      z-index: 2;
+    }
+    .s2-cinema-card {
+      position: relative;
+      width: 580px;
+      height: 820px;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 2px solid #dfd8ca;
+      box-shadow: 0 24px 60px rgba(26, 38, 33, 0.12);
+      background: #1a2621;
+      flex-shrink: 0;
+    }
+    .s2-vid {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .s2-cinema-tag {
+      position: absolute;
+      left: 22px;
+      bottom: 22px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: rgba(26, 38, 33, 0.88);
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 600;
+      z-index: 2;
+    }
+    .s2-browser {
+      flex: 1;
+      height: 820px;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 2px solid #dfd8ca;
+      background: #ffffff;
+      box-shadow: 0 26px 68px rgba(26, 38, 33, 0.12);
+      display: flex;
+      flex-direction: column;
+    }
+    .s2-browser-bar {
+      height: 60px;
+      background: #f0ece2;
+      border-bottom: 2px solid #dfd8ca;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      flex-shrink: 0;
+    }
+    .s2-dots {
+      display: flex;
+      gap: 9px;
+    }
+    .s2-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #cbc2b0;
+    }
+    .s2-url {
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      color: #4e6058;
+      font-weight: 700;
+    }
+    .s2-browser-body {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      background: #f6f3ec;
+    }
+    .s2-portal-shot {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .s2-isolate-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      background: rgba(246, 243, 236, 0.94);
+      opacity: 0;
+    }
+    .s2-kicker {
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #0f5c4d;
+    }
+    .s2-ui-card {
+      position: relative;
+      width: 1320px;
+      padding: 52px 58px;
+      border-radius: 32px;
+      background: #ffffff;
+      border: 4px solid #c96f2d;
+      box-shadow: 0 36px 90px rgba(26, 38, 33, 0.15);
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .s2-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .s2-card-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #1a2621;
+    }
+    .s2-status-wrap {
+      position: relative;
+      width: 390px;
+      height: 58px;
+    }
+    .s2-badge {
+      position: absolute;
+      right: 0;
+      top: 0;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 28px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .s2-badge-draft {
+      background: #fdf1e3;
+      color: #9e4b10;
+    }
+    .s2-badge-ok {
+      background: #e6f4ee;
+      color: #0f5c4d;
+      opacity: 0;
+    }
+    .s2-gt-box {
+      background: #fbf9f3;
+      border: 2px solid #dfd8ca;
+      border-radius: 20px;
+      padding: 36px 40px;
+      font-size: 44px;
+      line-height: 1.4;
+      color: #1a2621;
+      font-weight: 500;
+    }
+    .s2-hl {
+      display: inline-block;
+      padding: 2px 14px;
+      border-radius: 10px;
+      background: #fff3b0;
+      font-family: "Space Mono", monospace;
+      font-weight: 700;
+    }
+    .s2-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+    .s2-meta {
+      font-size: 28px;
+      color: #4e6058;
+      font-weight: 500;
+    }
+    .s2-approve-btn {
+      position: relative;
+      padding: 24px 48px;
+      border-radius: 18px;
+      background: #0f5c4d;
+      color: #ffffff;
+      font-family: "Inter", sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      box-shadow: 0 14px 32px rgba(15, 92, 77, 0.28);
+    }
+    .s2-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 68px;
+      height: 68px;
+      z-index: 12;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.25));
+    }
+    .s2-iris {
+      position: absolute;
+      inset: 0;
+      background: #0f5c4d;
+      z-index: 20;
+      pointer-events: none;
+      clip-path: circle(0px at 1330px 752px);
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="s2_verify"
+    data-start="0"
+    data-duration="5.8"
+    data-width="1920"
+    data-height="1080"
+  >
+    <!-- Establish: Live Son Desk + Real Flat Portal Screenshot -->
+    <div id="s2-establish" class="s2-establish">
+      <div class="s2-cinema-card">
+        <video
+          id="s2-vid"
+          class="clip s2-vid"
+          src="assets/video/son_desk_clean.mp4"
+          data-start="0"
+          data-duration="5.8"
+          muted
+          playsinline
+          preload="auto"
+        ></video>
+        <div class="s2-cinema-tag">Family uploads once</div>
+      </div>
+
+      <div class="s2-browser">
+        <div class="s2-browser-bar">
+          <div class="s2-dots">
+            <span class="s2-dot"></span>
+            <span class="s2-dot"></span>
+            <span class="s2-dot"></span>
+          </div>
+          <div class="s2-url">Birbal Caretaker Portal · Vault &amp; OCR</div>
+          <div style="width: 60px"></div>
+        </div>
+        <div class="s2-browser-body">
+          <img
+            src="assets/ui/portal_draft_review.png"
+            alt="Real Birbal Caretaker Portal draft review"
+            class="s2-portal-shot"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Isolate: 1.8x Real Verification Card (flat, zero 3D tilt) -->
+    <div id="s2-isolate" class="s2-isolate-wrap" data-layout-allow-overlap>
+      <div id="s2-kicker" class="s2-kicker">Step 1 · Human-Verified Ground Truth</div>
+      <div id="s2-ui-card" class="s2-ui-card">
+        <div class="s2-card-top">
+          <div class="s2-card-title">Review: Prescription from Dr. Rao</div>
+          <div class="s2-status-wrap">
+            <div id="s2-badge-draft" class="s2-badge s2-badge-draft">Draft — not live</div>
+            <div id="s2-badge-ok" class="s2-badge s2-badge-ok">Verified Ground Truth</div>
+          </div>
+        </div>
+        <div class="s2-gt-box">
+          Medication: Tab Amlong <span id="s2-hl" class="s2-hl">5 mg</span> once daily after breakfast.
+        </div>
+        <div class="s2-actions">
+          <div class="s2-meta">Drafts stay invisible to Birbal until approved.</div>
+          <div id="s2-approve-btn" class="s2-approve-btn">Approve as Ground Truth</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Oversized tactile cursor (68px ~ 6.3% frame height) -->
+    <svg id="s2-cursor" class="s2-cursor" viewBox="0 0 64 64" fill="none" data-layout-allow-overlap>
+      <path
+        d="M12 6L52 34L32 37L42 56L34 60L24 41L12 50V6Z"
+        fill="#FFFFFF"
+        stroke="#1A2621"
+        stroke-width="4"
+        stroke-linejoin="round"
+      />
+    </svg>
+
+    <!-- Iris from the click -->
+    <div id="s2-iris" class="s2-iris" data-layout-allow-overlap></div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      gsap.set("#s2-isolate", { opacity: 0 });
+      gsap.set("#s2-ui-card", { scale: 0.9, opacity: 0 });
+      gsap.set("#s2-cursor", { x: 1760, y: 1020, opacity: 0 });
+      gsap.set("#s2-badge-ok", { opacity: 0, scale: 0.85 });
+      gsap.set("#s2-iris", { clipPath: "circle(0px at 1330px 752px)" });
+
+      // Establish lands smoothly
+      tl.fromTo(
+        "#s2-establish",
+        { scale: 1.03, opacity: 0.85 },
+        { scale: 1, opacity: 1, duration: 0.45, ease: "power3.out" },
+        0
+      );
+
+      // 1.70s: Isolate the real verification card (cleanly fade establish layer behind it)
+      tl.to("#s2-establish", { opacity: 0, duration: 0.24, ease: "power2.in" }, 1.7);
+      tl.to("#s2-isolate", { opacity: 1, duration: 0.28, ease: "power2.inOut" }, 1.7);
+      tl.to(
+        "#s2-ui-card",
+        { scale: 1, opacity: 1, duration: 0.42, ease: "expo.out" },
+        1.78
+      );
+
+      // 3.15s: Big cursor sweeps to center of Approve as Ground Truth (~x:1322, y:742)
+      tl.to("#s2-cursor", { opacity: 1, duration: 0.12 }, 3.15);
+      tl.to(
+        "#s2-cursor",
+        { x: 1322, y: 742, duration: 0.65, ease: "expo.out" },
+        3.15
+      );
+
+      // 3.92s: Tactile click press (absolute 9.52s)
+      tl.to("#s2-approve-btn", { scale: 0.94, duration: 0.08, ease: "power2.in" }, 3.92);
+      tl.to("#s2-cursor", { scale: 0.88, duration: 0.08, ease: "power2.in" }, 3.92);
+      tl.to("#s2-approve-btn", { scale: 1, duration: 0.18, ease: "power3.out" }, 4.0);
+      tl.to("#s2-cursor", { scale: 1, duration: 0.18, ease: "power3.out" }, 4.0);
+
+      // 4.02s: Instant flip Draft -> Verified Ground Truth (absolute 9.62s)
+      tl.to("#s2-badge-draft", { opacity: 0, duration: 0.12 }, 4.02);
+      tl.to("#s2-badge-ok", { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.4)" }, 4.04);
+      tl.to("#s2-ui-card", { borderColor: "#0f5c4d", duration: 0.22 }, 4.04);
+
+      // 5.22s: Iris from the exact click button point fills the entire world in Birbal Teal
+      tl.to("#s2-cursor", { opacity: 0, duration: 0.16 }, 5.18);
+      tl.to(
+        "#s2-iris",
+        { clipPath: "circle(2200px at 1330px 752px)", duration: 0.56, ease: "power3.in" },
+        5.22
+      );
+
+      window.__timelines["s2_verify"] = tl;
+    })();
+  </script>
+</template>

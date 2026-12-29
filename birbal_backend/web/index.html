@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birbal Caretaker Portal</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --surface: #ffffff;
+      --surface-alt: #f0ece2;
+      --ink: #1a2621;
+      --muted: #5a6a63;
+      --primary: #0f5c4d;
+      --primary-hover: #0b473b;
+      --accent: #c96f2d;
+      --border: #dfd8ca;
+      --ok-bg: #e6f4ee;
+      --ok-ink: #0f5c4d;
+      --warn-bg: #fdf1e3;
+      --warn-ink: #9e4b10;
+      --err-bg: #fbeaea;
+      --err-ink: #8f1d1d;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(26, 38, 33, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--primary); color: #fff;
+      padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
+    .brand-dot {
+      width: 28px; height: 28px; border-radius: 9px;
+      background: #fff; color: var(--primary);
+      display: grid; place-items: center; font-weight: 800;
+    }
+    nav {
+      display: flex; gap: 6px; padding: 10px 14px; overflow-x: auto;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+    }
+    nav button {
+      border: 1px solid transparent; background: transparent; color: var(--muted);
+      padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 0.9rem;
+      cursor: pointer; white-space: nowrap;
+    }
+    nav button.active {
+      background: var(--primary); color: #fff;
+    }
+    main { max-width: 1080px; margin: 0 auto; padding: 16px; }
+    .hidden { display: none !important; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 720px) {
+      .split { grid-template-columns: 1fr; }
+      header { padding: 10px 12px; }
+      main { padding: 12px; }
+    }
+    h1, h2, h3 { margin: 0 0 8px 0; }
+    h2 { font-size: 1.15rem; }
+    h3 { font-size: 1rem; }
+    .muted { color: var(--muted); font-size: 0.88rem; }
+    label { display: block; font-size: 0.83rem; font-weight: 600; color: var(--muted); margin: 10px 0 4px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 10px; font: inherit; background: #fff; color: var(--ink);
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-danger { background: var(--err-bg); color: var(--err-ink); border-color: #ebc9c9; }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .between { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 700;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-ink); }
+    .badge-err { background: var(--err-bg); color: var(--err-ink); }
+    .badge-neutral { background: var(--surface-alt); color: var(--muted); }
+    .bar { height: 8px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; margin: 6px 0; }
+    .bar > div { height: 100%; background: var(--primary); border-radius: 999px; }
+    .toast {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 0.88rem; font-weight: 600; z-index: 50; box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+    .lock-wrap {
+      min-height: 100vh; display: grid; place-items: center; padding: 20px;
+    }
+    .lock-card { width: 100%; max-width: 360px; text-align: center; }
+    .pin-input { text-align: center; font-size: 1.5rem; letter-spacing: 0.35em; font-weight: 700; }
+    .preview-box {
+      background: var(--surface-alt); border-radius: 10px; padding: 10px;
+      display: grid; place-items: center; min-height: 180px; overflow: hidden;
+    }
+    .preview-box img { max-width: 100%; max-height: 380px; border-radius: 8px; object-fit: contain; }
+    .preview-box iframe { width: 100%; height: 340px; border: 0; border-radius: 8px; }
+    .hl-num { background: #fff3b0; padding: 0 3px; border-radius: 4px; font-weight: 700; }
+    .transcript {
+      background: var(--surface-alt); border-radius: 10px; padding: 10px;
+      margin-top: 8px; font-size: 0.85rem; max-height: 260px; overflow-y: auto;
+    }
+    .turn { padding: 4px 0; border-bottom: 1px dashed var(--border); }
+    .turn:last-child { border-bottom: 0; }
+    .doc-highlight {
+      background: #fbf9f3; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; font-size: 0.88rem; white-space: pre-wrap; margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div id="lockScreen" class="lock-wrap">
+    <div class="card lock-card">
+      <div class="brand-dot" style="margin: 0 auto 12px; width: 46px; height: 46px; font-size: 1.4rem; background: var(--primary); color: #fff;">B</div>
+      <h2>Birbal Caretaker Portal</h2>
+      <p class="muted">Enter your family passcode to manage documents and reminders.</p>
+      <form id="loginForm">
+        <label for="pinInput" style="text-align:center;">Passcode</label>
+        <input id="pinInput" class="pin-input" type="password" inputmode="numeric" placeholder="••••••" autocomplete="current-password" required />
+        <button class="btn btn-primary" type="submit" style="width:100%; margin-top:14px;">Unlock Portal</button>
+      </form>
+      <p id="loginError" class="muted" style="color:var(--err-ink); margin-top:10px;"></p>
+    </div>
+  </div>
+
+  <div id="appShell" class="hidden">
+    <header>
+      <div class="brand"><div class="brand-dot">B</div><span>Birbal Caretaker</span></div>
+      <div class="row">
+        <button class="btn btn-sm" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.28);" onclick="refreshAll()">Refresh</button>
+        <button class="btn btn-sm" style="background:rgba(255,255,255,0.16); color:#fff; border-color:rgba(255,255,255,0.28);" onclick="logout()">Sign out</button>
+      </div>
+    </header>
+
+    <nav id="tabs">
+      <button data-tab="elders" class="active" onclick="switchTab('elders')">Elders</button>
+      <button data-tab="vault" onclick="switchTab('vault')">Vault &amp; OCR</button>
+      <button data-tab="reminders" onclick="switchTab('reminders')">Reminders</button>
+      <button data-tab="calls" onclick="switchTab('calls')">Call History</button>
+    </nav>
+
+    <main>
+      <!-- Elders Tab -->
+      <section id="tab-elders">
+        <div class="between" style="margin-bottom:12px;">
+          <div>
+            <h2>Registered Elders</h2>
+            <p class="muted" id="overviewDate">Today's quota and call status</p>
+          </div>
+          <button class="btn btn-primary" onclick="toggleElderForm()">+ Add Elder</button>
+        </div>
+
+        <div id="elderFormCard" class="card hidden">
+          <h3>Add or Update Elder</h3>
+          <form id="elderForm">
+            <div class="split">
+              <div><label>Name</label><input id="eName" required placeholder="e.g. Lakshmi" /></div>
+              <div><label>Phone (India +91)</label><input id="ePhone" required placeholder="+919876543210" /></div>
+              <div>
+                <label>Preferred Language</label>
+                <select id="eLang">
+                  <option>Kannada</option><option>Hindi</option><option>English</option>
+                  <option>Tamil</option><option>Telugu</option><option>Malayalam</option>
+                </select>
+              </div>
+              <div><label>Daily Chat Quota (minutes)</label><input id="eQuota" type="number" step="0.5" min="1" placeholder="5 (default)" /></div>
+              <div><label>Quiet Hours Start (IST)</label><input id="eQStart" value="22:00" /></div>
+              <div><label>Quiet Hours End (IST)</label><input id="eQEnd" value="07:00" /></div>
+            </div>
+            <div class="row" style="margin-top:12px;">
+              <button class="btn btn-primary" type="submit">Save Elder</button>
+              <button class="btn" type="button" onclick="toggleElderForm(false)">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="eldersGrid" class="grid"></div>
+      </section>
+
+      <!-- Vault & OCR Tab -->
+      <section id="tab-vault" class="hidden">
+        <div class="card">
+          <h2>Upload Document for Ground-Truth Vault</h2>
+          <p class="muted">Upload a prescription photo, PDF, or paste text. Birbal only reads documents <strong>after you verify and approve</strong> them.</p>
+          <form id="uploadForm">
+            <div class="split">
+              <div>
+                <label>Elder</label>
+                <select id="uPhone" required></select>
+              </div>
+              <div>
+                <label>Document Language (for OCR)</label>
+                <select id="uLang">
+                  <option value="en-IN">English (en-IN)</option>
+                  <option value="kn-IN">Kannada (kn-IN)</option>
+                  <option value="hi-IN">Hindi (hi-IN)</option>
+                  <option value="ta-IN">Tamil (ta-IN)</option>
+                  <option value="te-IN">Telugu (te-IN)</option>
+                </select>
+              </div>
+            </div>
+            <div class="split">
+              <div>
+                <label>Photo or PDF (optional if pasting text)</label>
+                <input id="uFile" type="file" accept="image/*,application/pdf,.txt,.md" />
+              </div>
+              <div>
+                <label>Title (optional — auto-suggested)</label>
+                <input id="uTitle" placeholder="e.g. Prescription from Dr. Rao" />
+              </div>
+            </div>
+            <label>Or Paste Document Text Directly</label>
+            <textarea id="uText" placeholder="Tab Amlong 5 mg once daily after breakfast..."></textarea>
+            <div class="row" style="margin-top:12px;">
+              <button id="uploadBtn" class="btn btn-primary" type="submit">Extract &amp; Create Draft</button>
+              <span id="uploadStatus" class="muted"></span>
+            </div>
+          </form>
+        </div>
+
+        <div id="draftsSection"></div>
+        <div id="verifiedSection"></div>
+      </section>
+
+      <!-- Reminders Tab -->
+      <section id="tab-reminders" class="hidden">
+        <div class="card">
+          <div class="between">
+            <div>
+              <h2>Schedule Outbound Reminder</h2>
+              <p class="muted">Birbal calls the elder at the scheduled IST time (medicine reminders don't consume daily chat quota).</p>
+            </div>
+            <span id="outboundBadge" class="badge badge-neutral">Checking outbound...</span>
+          </div>
+          <form id="remForm">
+            <div class="split">
+              <div><label>Elder</label><select id="rPhone" required></select></div>
+              <div><label>Reminder Title</label><input id="rTitle" required placeholder="Morning BP tablet" /></div>
+            </div>
+            <label>Spoken Message (read aloud by Birbal)</label>
+            <input id="rMsg" required placeholder="Please take Tab Amlong 5 mg after breakfast with water." />
+            <div class="split">
+              <div>
+                <label>Recurrence</label>
+                <select id="rRec" onchange="updateRecFields()">
+                  <option value="daily">Daily</option>
+                  <option value="once">One-time</option>
+                  <option value="weekly">Weekly</option>
+                </select>
+              </div>
+              <div><label>Time (IST, 24h HH:MM)</label><input id="rTime" value="08:30" required /></div>
+              <div id="onceDateWrap" class="hidden"><label>Date (YYYY-MM-DD)</label><input id="rDate" type="date" /></div>
+              <div id="weeklyDaysWrap" class="hidden"><label>Days (comma-separated)</label><input id="rDays" placeholder="Monday, Wednesday, Friday" /></div>
+              <div><label>End Date (optional)</label><input id="rEnd" type="date" /></div>
+            </div>
+            <div class="row" style="margin-top:10px;">
+              <label style="display:flex; align-items:center; gap:6px; margin:0; font-weight:500;">
+                <input id="rQuiet" type="checkbox" style="width:auto;" /> Allow during quiet hours (22:00–07:00 IST)
+              </label>
+            </div>
+            <div class="row" style="margin-top:12px;">
+              <button class="btn btn-primary" type="submit">Create Reminder</button>
+            </div>
+          </form>
+        </div>
+
+        <h3 style="margin:14px 0 8px;">Active &amp; Paused Reminders</h3>
+        <div id="remindersList"></div>
+
+        <h3 style="margin:18px 0 8px;">Recent Delivery Attempts</h3>
+        <div id="occurrencesList"></div>
+      </section>
+
+      <!-- Calls Tab -->
+      <section id="tab-calls" class="hidden">
+        <h2>Call History</h2>
+        <p class="muted" style="margin-bottom:12px;">Inbound and outbound call logs synced from Sarvam webhooks.</p>
+        <div id="callsList"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const state = { elders: [], docs: [], reminders: [], occurrences: [], calls: [], outbound: false };
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    }
+    function highlightNumbers(s) {
+      return esc(s).replace(/(\d+(?:,\d{2,3})*(?:\.\d+)?(?:\s*(?:mg|mcg|ml|g|gm|kg|tab|tablet|tablets|rs\.?|iu|%))?)/gi, '<span class="hl-num">$1</span>');
+    }
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 3000);
+    }
+    async function api(path, opts = {}) {
+      const res = await fetch(path, { credentials: "same-origin", ...opts });
+      if (res.status === 401 && !path.includes("/auth/")) {
+        showLock();
+        throw new Error("Session expired. Please sign in again.");
+      }
+      const isJson = (res.headers.get("content-type") || "").includes("application/json");
+      const data = isJson ? await res.json() : await res.text();
+      if (!res.ok) throw new Error((data && (data.detail || data.error)) || `HTTP ${res.status}`);
+      return data;
+    }
+    function showLock() {
+      document.getElementById("lockScreen").classList.remove("hidden");
+      document.getElementById("appShell").classList.add("hidden");
+    }
+    function showApp() {
+      document.getElementById("lockScreen").classList.add("hidden");
+      document.getElementById("appShell").classList.remove("hidden");
+    }
+    function switchTab(name) {
+      document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+      ["elders", "vault", "reminders", "calls"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== name);
+      });
+    }
+    function toggleElderForm(show = true) {
+      document.getElementById("elderFormCard").classList.toggle("hidden", !show);
+    }
+    function updateRecFields() {
+      const v = document.getElementById("rRec").value;
+      document.getElementById("onceDateWrap").classList.toggle("hidden", v !== "once");
+      document.getElementById("weeklyDaysWrap").classList.toggle("hidden", v !== "weekly");
+    }
+
+    async function logout() {
+      await api("/portal/auth/logout", { method: "POST" });
+      showLock();
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      document.getElementById("loginError").textContent = "";
+      try {
+        await api("/portal/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ passcode: document.getElementById("pinInput").value }),
+        });
+        document.getElementById("pinInput").value = "";
+        showApp();
+        await refreshAll();
+      } catch (err) {
+        document.getElementById("loginError").textContent = err.message;
+      }
+    });
+
+    document.getElementById("elderForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const q = document.getElementById("eQuota").value;
+        await api("/portal/elders", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            caller_name: document.getElementById("eName").value,
+            phone: document.getElementById("ePhone").value,
+            preferred_language: document.getElementById("eLang").value,
+            daily_quota_minutes_override: q ? parseFloat(q) : null,
+            quiet_start_ist: document.getElementById("eQStart").value || "22:00",
+            quiet_end_ist: document.getElementById("eQEnd").value || "07:00",
+          }),
+        });
+        toggleElderForm(false);
+        e.target.reset();
+        toast("Elder saved");
+        await refreshAll();
+      } catch (err) { toast(err.message); }
+    });
+
+    document.getElementById("uploadForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("uploadBtn");
+      const status = document.getElementById("uploadStatus");
+      btn.disabled = true; status.textContent = "Processing document...";
+      try {
+        const fd = new FormData();
+        fd.append("phone", document.getElementById("uPhone").value);
+        fd.append("language", document.getElementById("uLang").value);
+        fd.append("title", document.getElementById("uTitle").value);
+        fd.append("text_content", document.getElementById("uText").value);
+        const f = document.getElementById("uFile").files[0];
+        if (f) fd.append("file", f);
+        await api("/portal/documents/upload", { method: "POST", body: fd });
+        document.getElementById("uFile").value = "";
+        document.getElementById("uTitle").value = "";
+        document.getElementById("uText").value = "";
+        status.textContent = "";
+        toast("Draft created — please verify below");
+        await refreshAll();
+      } catch (err) {
+        status.textContent = err.message;
+      } finally { btn.disabled = false; }
+    });
+
+    document.getElementById("remForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const days = document.getElementById("rDays").value.split(",").map(s => s.trim()).filter(Boolean);
+        await api("/portal/reminders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            phone: document.getElementById("rPhone").value,
+            title: document.getElementById("rTitle").value,
+            message: document.getElementById("rMsg").value,
+            recurrence: document.getElementById("rRec").value,
+            time_ist: document.getElementById("rTime").value,
+            once_date_ist: document.getElementById("rDate").value,
+            days_of_week: days,
+            end_date_ist: document.getElementById("rEnd").value,
+            allow_quiet_hours: document.getElementById("rQuiet").checked,
+          }),
+        });
+        e.target.reset();
+        document.getElementById("rTime").value = "08:30";
+        updateRecFields();
+        toast("Reminder scheduled");
+        await refreshAll();
+      } catch (err) { toast(err.message); }
+    });
+
+    function populatePhoneSelects() {
+      const opts = state.elders.map(e => `<option value="${esc(e.user.phone)}">${esc(e.user.caller_name)} (${esc(e.user.phone)})</option>`).join("");
+      ["uPhone", "rPhone"].forEach(id => {
+        const el = document.getElementById(id);
+        const prev = el.value;
+        el.innerHTML = opts || `<option value="">Add an elder first</option>`;
+        if (prev) el.value = prev;
+      });
+    }
+
+    function renderElders() {
+      const grid = document.getElementById("eldersGrid");
+      if (!state.elders.length) {
+        grid.innerHTML = `<div class="card"><p class="muted">No elders registered yet. Click "+ Add Elder" to get started.</p></div>`;
+        return;
+      }
+      grid.innerHTML = state.elders.map(e => {
+        const u = e.user;
+        const usedMin = (e.used_seconds_today / 60).toFixed(1);
+        const pct = Math.min(100, Math.round((e.used_seconds_today / (e.quota_limit_minutes * 60)) * 100));
+        return `<div class="card">
+          <div class="between">
+            <h3>${esc(u.caller_name)}</h3>
+            <span class="badge badge-ok">${esc(u.preferred_language || "Auto")}</span>
+          </div>
+          <div class="muted">${esc(u.phone)}</div>
+          <div style="margin-top:10px;">
+            <div class="between muted"><span>Daily chat quota</span><span>${usedMin} / ${e.quota_limit_minutes} min</span></div>
+            <div class="bar"><div style="width:${pct}%"></div></div>
+          </div>
+          <div class="row" style="margin-top:10px;">
+            <span class="badge badge-ok">${e.verified_docs} verified docs</span>
+            ${e.draft_docs ? `<span class="badge badge-warn">${e.draft_docs} draft</span>` : ""}
+            <span class="badge badge-neutral">${e.active_reminders} active reminders</span>
+          </div>
+          ${e.next_reminder ? `<p class="muted" style="margin-top:8px;">Next reminder: <strong>${esc(e.next_reminder.title)}</strong> (${esc(e.next_reminder.next_run_ist || e.next_reminder.time_ist)})</p>` : ""}
+          ${e.last_call ? `<p class="muted" style="margin-top:6px;">Last call (${esc(e.last_call.date_ist)}): ${esc(e.last_call.call_summary || e.last_call.primary_topic || "Completed")}</p>` : ""}
+          <div class="row" style="margin-top:12px;">
+            <button class="btn btn-sm" onclick="resetQuota('${esc(u.phone)}')">Reset Quota</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteElder('${esc(u.phone)}')">Delete</button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    function renderDocs() {
+      const drafts = state.docs.filter(d => d.status === "draft");
+      const verified = state.docs.filter(d => d.status === "verified");
+
+      document.getElementById("draftsSection").innerHTML = drafts.length ? `<h3 style="margin:14px 0 8px;">Pending Verification (${drafts.length})</h3>` + drafts.map(d => {
+        const preview = d.source_file_id
+          ? ((d.source_mime || "").includes("pdf")
+              ? `<iframe src="/portal/files/${esc(d.source_file_id)}"></iframe>`
+              : `<img src="/portal/files/${esc(d.source_file_id)}" alt="Uploaded document" />`)
+          : `<p class="muted">No image uploaded (pasted text).</p>`;
+        const sugg = (d.suggested_reminders || []).map((r, idx) => `
+          <label style="display:flex; gap:8px; align-items:flex-start; font-weight:500; margin:6px 0;">
+            <input type="checkbox" class="sugg-${esc(d.doc_id)}" data-idx="${idx}" checked style="width:auto; margin-top:3px;" />
+            <span><strong>${esc(r.title || "Medicine")}</strong> at ${esc(r.time_ist || "08:30")} IST (${esc(r.recurrence || "daily")}): ${esc(r.message)}</span>
+          </label>`).join("");
+        return `<div class="card" style="border-color: var(--accent);">
+          <div class="between"><h3>Review: ${esc(d.title)}</h3><span class="badge badge-warn">Draft — not live</span></div>
+          <div class="muted">${esc(d.phone)} · Check every number, dosage, unit, and date below.</div>
+          <div class="split" style="margin-top:10px;">
+            <div class="preview-box">${preview}</div>
+            <div>
+              <label>Title</label><input id="vt-${esc(d.doc_id)}" value="${esc(d.title)}" />
+              <label>Verified Ground-Truth Text</label><textarea id="vc-${esc(d.doc_id)}">${esc(d.content)}</textarea>
+              <label>Search Tags (comma-separated)</label><input id="vg-${esc(d.doc_id)}" value="${esc((d.tags || []).join(", "))}" />
+              <div class="doc-highlight">${highlightNumbers(d.content)}</div>
+            </div>
+          </div>
+          ${sugg ? `<div style="margin-top:12px;"><strong>Detected Medicine Reminders</strong>${sugg}</div>` : ""}
+          <div class="row" style="margin-top:12px;">
+            <button class="btn btn-primary" onclick="verifyDoc('${esc(d.doc_id)}')">Approve as Ground Truth</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteDoc('${esc(d.doc_id)}')">Discard</button>
+          </div>
+        </div>`;
+      }).join("") : "";
+
+      document.getElementById("verifiedSection").innerHTML = `<h3 style="margin:14px 0 8px;">Verified Ground-Truth Vault (${verified.length})</h3>` + (verified.length ? verified.map(d => `
+        <div class="card">
+          <div class="between">
+            <h3>${esc(d.title)}</h3>
+            <span class="badge badge-ok">Verified Ground Truth</span>
+          </div>
+          <div class="muted">${esc(d.phone)} · Tags: ${esc((d.tags || []).join(", ") || "none")}</div>
+          <div class="doc-highlight">${highlightNumbers(d.content)}</div>
+          <div class="row" style="margin-top:10px;">
+            <input id="tq-${esc(d.doc_id)}" placeholder="Test Ask Birbal: e.g. What dose after breakfast?" style="flex:1; min-width:200px;" />
+            <button class="btn btn-sm btn-primary" onclick="testDocQuery('${esc(d.doc_id)}')">Test Ask</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteDoc('${esc(d.doc_id)}')">Delete</button>
+          </div>
+          <p id="ta-${esc(d.doc_id)}" class="muted" style="margin-top:6px; font-weight:600; color:var(--primary);"></p>
+        </div>`).join("") : `<div class="card"><p class="muted">No verified documents yet.</p></div>`);
+    }
+
+    function renderReminders() {
+      const b = document.getElementById("outboundBadge");
+      b.className = `badge ${state.outbound ? "badge-ok" : "badge-warn"}`;
+      b.textContent = state.outbound ? "Outbound dialing live" : "Outbound disabled locally";
+
+      const list = document.getElementById("remindersList");
+      list.innerHTML = state.reminders.length ? state.reminders.map(r => `
+        <div class="card">
+          <div class="between">
+            <h3>${esc(r.title)}</h3>
+            <div class="row">
+              <span class="badge ${r.created_by === "elder_voice" ? "badge-warn" : "badge-neutral"}">${r.created_by === "elder_voice" ? "Elder Voice" : "Caretaker"}</span>
+              <span class="badge ${r.active ? "badge-ok" : "badge-neutral"}">${r.active ? "Active" : "Paused"}</span>
+            </div>
+          </div>
+          <div class="muted">${esc(r.phone)} · ${esc(r.recurrence)} at ${esc(r.time_ist)} IST ${r.next_run_ist ? `· Next: <strong>${esc(r.next_run_ist)}</strong>` : ""}</div>
+          <p style="margin:8px 0;">${esc(r.message)}</p>
+          <div class="row">
+            <button class="btn btn-sm btn-accent" onclick="callNow('${esc(r.reminder_id)}')">Call Now</button>
+            <button class="btn btn-sm" onclick="toggleReminder('${esc(r.reminder_id)}', ${!r.active})">${r.active ? "Pause" : "Resume"}</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteReminder('${esc(r.reminder_id)}')">Delete</button>
+          </div>
+        </div>`).join("") : `<div class="card"><p class="muted">No reminders yet.</p></div>`;
+
+      const occs = document.getElementById("occurrencesList");
+      occs.innerHTML = state.occurrences.length ? state.occurrences.map(o => {
+        const cls = o.status === "answered" ? "badge-ok" : (o.status === "missed" || o.status === "failed" ? "badge-err" : "badge-warn");
+        return `<div class="card" style="padding:12px;">
+          <div class="between">
+            <span><strong>${esc(o.scheduled_for_ist)}</strong> · ${esc(o.phone)}</span>
+            <span class="badge ${cls}">${esc(o.status)}</span>
+          </div>
+          <div class="muted">Attempt #${o.attempt_count} · ${esc(o.outcome_summary)}</div>
+        </div>`;
+      }).join("") : `<div class="card"><p class="muted">No outbound attempts logged yet.</p></div>`;
+    }
+
+    function renderCalls() {
+      const list = document.getElementById("callsList");
+      list.innerHTML = state.calls.length ? state.calls.map((c, idx) => {
+        const turns = Array.isArray(c.transcript) ? c.transcript.map(t => `<div class="turn"><strong>${esc(t.role || "speaker")}:</strong> ${esc(t.en_text || t.text || JSON.stringify(t))}</div>`).join("") : "";
+        return `<div class="card">
+          <div class="between">
+            <strong>${esc(c.normalized_phone || c.caller_number || "Unknown")} · ${esc(c.date_ist)}</strong>
+            <div class="row">
+              <span class="badge badge-neutral">${esc(c.primary_topic || "call")}</span>
+              <span class="badge ${c.call_resolved ? "badge-ok" : "badge-warn"}">${c.call_resolved ? "Resolved" : "Open"}</span>
+              <span class="muted">${Math.round(c.duration_seconds || 0)}s</span>
+            </div>
+          </div>
+          <p style="margin:6px 0;">${esc(c.call_summary || "No summary recorded.")}</p>
+          ${turns ? `<button class="btn btn-sm" onclick="document.getElementById('tr-${idx}').classList.toggle('hidden')">Toggle transcript (${c.transcript.length} turns)</button><div id="tr-${idx}" class="transcript hidden">${turns}</div>` : ""}
+        </div>`;
+      }).join("") : `<div class="card"><p class="muted">No calls logged yet.</p></div>`;
+    }
+
+    async function verifyDoc(docId) {
+      const doc = state.docs.find(d => d.doc_id === docId);
+      const tags = document.getElementById(`vg-${docId}`).value.split(",").map(s => s.trim()).filter(Boolean);
+      try {
+        await api(`/portal/documents/${docId}/verify`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            title: document.getElementById(`vt-${docId}`).value,
+            content: document.getElementById(`vc-${docId}`).value,
+            tags,
+          }),
+        });
+        const checked = document.querySelectorAll(`.sugg-${docId}:checked`);
+        for (const cb of checked) {
+          const r = (doc.suggested_reminders || [])[parseInt(cb.dataset.idx, 10)];
+          if (r && r.message) {
+            await api("/portal/reminders", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                phone: doc.phone,
+                title: r.title || "Medicine reminder",
+                message: r.message,
+                recurrence: r.recurrence === "once" ? "once" : "daily",
+                time_ist: r.time_ist || "08:30",
+                source_doc_id: docId,
+              }),
+            });
+          }
+        }
+        toast("Approved as ground truth!");
+        await refreshAll();
+      } catch (err) { toast(err.message); }
+    }
+
+    async function testDocQuery(docId) {
+      const q = document.getElementById(`tq-${docId}`).value.trim();
+      const out = document.getElementById(`ta-${docId}`);
+      if (!q) return;
+      out.textContent = "Asking Birbal...";
+      try {
+        const res = await api(`/portal/documents/${docId}/test-query`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: q }),
+        });
+        out.textContent = `Birbal: "${res.answer}"`;
+      } catch (err) { out.textContent = `Fallback: ${err.message}`; }
+    }
+
+    async function deleteDoc(docId) { await api(`/portal/documents/${docId}`, { method: "DELETE" }); toast("Document removed"); await refreshAll(); }
+    async function resetQuota(phone) { await api(`/portal/elders/${encodeURIComponent(phone)}/quota/reset`, { method: "POST" }); toast("Quota reset"); await refreshAll(); }
+    async function deleteElder(phone) { await api(`/portal/elders/${encodeURIComponent(phone)}`, { method: "DELETE" }); toast("Elder removed"); await refreshAll(); }
+    async function toggleReminder(id, active) { await api(`/portal/reminders/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ active }) }); await refreshAll(); }
+    async function deleteReminder(id) { await api(`/portal/reminders/${id}`, { method: "DELETE" }); toast("Reminder deleted"); await refreshAll(); }
+    async function callNow(id) {
+      try {
+        await api(`/portal/reminders/${id}/call-now`, { method: "POST" });
+        toast("Outbound reminder call queued!");
+        await refreshAll();
+      } catch (err) { toast(err.message); }
+    }
+
+    async function refreshAll() {
+      const [ov, docs, rems, occs, calls] = await Promise.all([
+        api("/portal/overview"),
+        api("/portal/documents"),
+        api("/portal/reminders"),
+        api("/portal/reminders/occurrences"),
+        api("/portal/analytics"),
+      ]);
+      state.elders = ov.elders || [];
+      state.outbound = !!ov.outbound_configured;
+      state.docs = docs.documents || [];
+      state.reminders = rems.reminders || [];
+      state.occurrences = occs.occurrences || [];
+      state.calls = calls.records || [];
+      document.getElementById("overviewDate").textContent = `IST Date: ${ov.date_ist}`;
+      populatePhoneSelects();
+      renderElders();
+      renderDocs();
+      renderReminders();
+      renderCalls();
+    }
+
+    (async () => {
+      try {
+        const me = await api("/portal/auth/me");
+        if (me.authenticated) { showApp(); await refreshAll(); } else { showLock(); }
+      } catch { showLock(); }
+    })();
+  </script>
+</body>
+</html>

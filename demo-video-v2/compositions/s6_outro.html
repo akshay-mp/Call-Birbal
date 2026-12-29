@@ -1,0 +1,198 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #f6f3ec;
+      font-family: "Inter", sans-serif;
+    }
+    .s6-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 34px;
+    }
+    .s6-lockup {
+      display: flex;
+      align-items: center;
+      gap: 38px;
+    }
+    .s6-mark {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      border-radius: 52px;
+      background: #ffffff;
+      border: 6px solid #0f5c4d;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(15, 92, 77, 0.16);
+      flex-shrink: 0;
+    }
+    .s6-fill {
+      position: absolute;
+      inset: 0;
+      background: #0f5c4d;
+      clip-path: inset(100% 0% 0% 0%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .s6-mark-base {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .s6-wordmark {
+      font-family: "Outfit", sans-serif;
+      font-size: 112px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #1a2621;
+      line-height: 1;
+      display: flex;
+    }
+    .s6-claim {
+      font-family: "Outfit", sans-serif;
+      font-size: 56px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #1a2621;
+      text-align: center;
+    }
+    .s6-cta {
+      padding: 22px 48px;
+      border-radius: 999px;
+      background: #0f5c4d;
+      color: #ffffff;
+      font-family: "Inter", sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      box-shadow: 0 18px 40px rgba(15, 92, 77, 0.24);
+    }
+    .s6-footer {
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #4e6058;
+      margin-top: 8px;
+    }
+    .s6-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 66px;
+      height: 66px;
+      z-index: 12;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.22));
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="s6_outro"
+    data-start="0"
+    data-duration="6.6"
+    data-width="1920"
+    data-height="1080"
+  >
+    <div class="s6-center">
+      <div class="s6-lockup">
+        <div id="s6-mark" class="s6-mark">
+          <div class="s6-mark-base">
+            <svg width="108" height="108" viewBox="0 0 108 108" fill="none">
+              <circle cx="54" cy="54" r="34" stroke="#0F5C4D" stroke-width="8" />
+              <path
+                d="M36 56C42 46 48 64 54 42C60 66 66 48 72 56"
+                stroke="#0F5C4D"
+                stroke-width="8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <div id="s6-fill" class="s6-fill">
+            <svg width="108" height="108" viewBox="0 0 108 108" fill="none">
+              <circle cx="54" cy="54" r="34" stroke="#FFF3B0" stroke-width="8" />
+              <path
+                d="M36 56C42 46 48 64 54 42C60 66 66 48 72 56"
+                stroke="#FFFFFF"
+                stroke-width="8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+        </div>
+        <div id="s6-wordmark" class="s6-wordmark" data-var-text="brandName">Call Birbal</div>
+      </div>
+
+      <div id="s6-claim" class="s6-claim" data-var-text="tagline">
+        AI that speaks your parents' language.
+      </div>
+      <div id="s6-cta" class="s6-cta" data-var-text="ctaText">No apps. Just one phone call.</div>
+      <div id="s6-footer" class="s6-footer">Sarvam AI · Modal</div>
+    </div>
+
+    <svg id="s6-cursor" class="s6-cursor" viewBox="0 0 64 64" fill="none" data-layout-allow-overlap>
+      <path
+        d="M12 6L52 34L32 37L42 56L34 60L24 41L12 50V6Z"
+        fill="#FFFFFF"
+        stroke="#1A2621"
+        stroke-width="4"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      gsap.set("#s6-mark", { scale: 0.9, opacity: 0 });
+      gsap.set("#s6-fill", { clipPath: "inset(100% 0% 0% 0%)" });
+      gsap.set("#s6-wordmark", { opacity: 0, clipPath: "inset(0% 100% 0% 0%)" });
+      gsap.set(["#s6-claim", "#s6-cta", "#s6-footer"], { opacity: 0, filter: "blur(6px)" });
+      gsap.set("#s6-cursor", { x: 1080, y: 820, opacity: 0 });
+
+      // Mark enters
+      tl.to("#s6-mark", { scale: 1, opacity: 1, duration: 0.36, ease: "expo.out" }, 0.1);
+
+      // Cursor flies to center of mark (~x:655, y:390) and clicks (abs 33.80s)
+      tl.to("#s6-cursor", { opacity: 1, duration: 0.1 }, 0.56);
+      tl.to("#s6-cursor", { x: 642, y: 392, duration: 0.56, ease: "expo.out" }, 0.56);
+      tl.to("#s6-mark", { scale: 0.93, duration: 0.08, ease: "power2.in" }, 1.18);
+      tl.to("#s6-cursor", { scale: 0.88, duration: 0.08, ease: "power2.in" }, 1.18);
+      tl.to("#s6-mark", { scale: 1, duration: 0.18, ease: "power3.out" }, 1.26);
+      tl.to("#s6-cursor", { scale: 1, duration: 0.18, ease: "power3.out" }, 1.26);
+
+      // Deep teal liquid fill rises inside the mark + wordmark wipes in
+      tl.to(
+        "#s6-fill",
+        { clipPath: "inset(0% 0% 0% 0%)", duration: 0.58, ease: "power2.inOut" },
+        1.22
+      );
+      tl.to("#s6-cursor", { opacity: 0, duration: 0.2 }, 1.56);
+      tl.to(
+        "#s6-wordmark",
+        { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.44, ease: "expo.out" },
+        1.64
+      );
+
+      // Claim, CTA, and stack footer land and stay dead still (>= 3.8s hold!)
+      tl.to("#s6-claim", { opacity: 1, filter: "blur(0px)", duration: 0.26, ease: "power4.out" }, 2.02);
+      tl.to("#s6-cta", { opacity: 1, filter: "blur(0px)", duration: 0.26, ease: "power4.out" }, 2.28);
+      tl.to("#s6-footer", { opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "power3.out" }, 2.52);
+
+      window.__timelines["s6_outro"] = tl;
+    })();
+  </script>
+</template>

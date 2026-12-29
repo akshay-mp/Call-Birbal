@@ -1,0 +1,288 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0f5c4d;
+      font-family: "Inter", sans-serif;
+    }
+    .s3-stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+    }
+    .s3-video-el {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      object-position: left center;
+    }
+    .s3-matte {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(15, 92, 77, 0) 0%,
+        rgba(15, 92, 77, 0.22) 38%,
+        rgba(15, 92, 77, 0.96) 52%,
+        #0f5c4d 68%,
+        #0f5c4d 100%
+      );
+      z-index: 2;
+    }
+    .s3-right {
+      position: absolute;
+      right: 110px;
+      top: 0;
+      bottom: 0;
+      width: 820px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 30px;
+      z-index: 4;
+    }
+    .s3-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      align-self: flex-start;
+      padding: 14px 26px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 600;
+    }
+    .s3-live-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff3b0;
+    }
+    .s3-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 82px;
+      font-weight: 800;
+      line-height: 1.03;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+    .s3-lang-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 34px;
+      color: #d6ece6;
+      font-weight: 500;
+    }
+    .s3-slot-window {
+      position: relative;
+      width: 220px;
+      height: 54px;
+      overflow: hidden;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+    .s3-slot-track {
+      width: 220px;
+      height: 162px;
+    }
+    .s3-slot-item {
+      width: 220px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Inter", sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #fff3b0;
+    }
+    .s3-eq {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 68px;
+      padding: 0 24px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      align-self: flex-start;
+    }
+    .s3-bar {
+      width: 10px;
+      height: 44px;
+      border-radius: 999px;
+      background: #fff3b0;
+      transform-origin: center;
+    }
+    .s3-quote-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 36px 40px;
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .s3-quote-eyebrow {
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0f5c4d;
+    }
+    .s3-quote-text {
+      font-size: 40px;
+      line-height: 1.35;
+      color: #1a2621;
+      font-weight: 600;
+    }
+    .s3-hl {
+      display: inline-block;
+      padding: 2px 14px;
+      border-radius: 10px;
+      background: #fff3b0;
+      font-family: "Space Mono", monospace;
+      font-weight: 700;
+    }
+    .s3-chip {
+      align-self: flex-start;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: #e6f4ee;
+      color: #0f5c4d;
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="s3_call"
+    data-start="0"
+    data-duration="6.1"
+    data-width="1920"
+    data-height="1080"
+  >
+    <div id="s3-stage" class="s3-stage">
+      <video
+        id="s3-vid"
+        class="clip s3-video-el"
+        src="assets/video/amma_call_clean.mp4"
+        data-start="0"
+        data-duration="6.1"
+        muted
+        playsinline
+        preload="auto"
+      ></video>
+      <div class="s3-matte"></div>
+
+      <div id="s3-right" class="s3-right">
+        <div id="s3-pill" class="s3-live-pill">
+          <span class="s3-live-dot"></span>
+          <span>Birbal · Live Phone Call</span>
+        </div>
+
+        <h2 id="s3-title" class="s3-title">One phone call.<br />Zero apps.</h2>
+
+        <div id="s3-lang-row" class="s3-lang-row">
+          <span>Answers in</span>
+          <div class="s3-slot-window">
+            <div id="s3-slot-track" class="s3-slot-track">
+              <div class="s3-slot-item">ಕನ್ನಡ</div>
+              <div class="s3-slot-item">हिन्दी</div>
+              <div class="s3-slot-item">English</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="s3-eq" class="s3-eq" aria-hidden="true">
+          <span class="s3-bar"></span><span class="s3-bar"></span><span class="s3-bar"></span>
+          <span class="s3-bar"></span><span class="s3-bar"></span><span class="s3-bar"></span>
+          <span class="s3-bar"></span><span class="s3-bar"></span><span class="s3-bar"></span>
+          <span class="s3-bar"></span><span class="s3-bar"></span><span class="s3-bar"></span>
+        </div>
+
+        <div id="s3-card" class="s3-quote-card">
+          <div class="s3-quote-eyebrow">Verbatim · Dr. Rao's Prescription</div>
+          <div class="s3-quote-text">
+            "Tab Amlong <span id="s3-hl" class="s3-hl">5 mg</span> once daily after breakfast."
+          </div>
+          <div id="s3-chip" class="s3-chip">Verified Ground Truth · 0.7 s</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const bars = Array.from(document.querySelectorAll(".s3-bar"));
+      const tl = gsap.timeline({ paused: true });
+
+      gsap.set(["#s3-pill", "#s3-title", "#s3-lang-row", "#s3-eq"], { opacity: 0, filter: "blur(6px)" });
+      gsap.set("#s3-card", { opacity: 0, y: 36 });
+      gsap.set("#s3-chip", { opacity: 0 });
+      gsap.set("#s3-slot-track", { y: 0 });
+
+      // Deterministic equalizer driven purely by timeline time (zero Math.random / repeat: -1)
+      const waveState = { t: 0 };
+      const updateBars = () => {
+        for (let i = 0; i < bars.length; i++) {
+          const amp = 0.25 + 0.75 * Math.abs(Math.sin(waveState.t * 5.2 + i * 0.75));
+          bars[i].style.transform = `scaleY(${amp.toFixed(3)})`;
+        }
+      };
+      updateBars();
+      tl.to(
+        waveState,
+        { t: 5.5, duration: 5.5, ease: "none", onUpdate: updateBars },
+        0.2
+      );
+
+      // Staggered arrival after teal iris opens
+      tl.to("#s3-pill", { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, 0.14);
+      tl.to("#s3-title", { opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power4.out" }, 0.22);
+      tl.to("#s3-lang-row", { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, 0.42);
+      tl.to("#s3-eq", { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, 0.56);
+
+      // Slot-machine language roller: Kannada -> Hindi -> English
+      tl.to("#s3-slot-track", { y: -54, duration: 0.28, ease: "back.out(1.2)" }, 1.05);
+      tl.to("#s3-slot-track", { y: -108, duration: 0.28, ease: "back.out(1.2)" }, 1.85);
+
+      // Verbatim card lands (absolute 13.95s)
+      tl.to("#s3-card", { opacity: 1, y: 0, duration: 0.36, ease: "expo.out" }, 2.55);
+      tl.fromTo(
+        "#s3-hl",
+        { scale: 1 },
+        { scale: 1.12, duration: 0.16, ease: "power2.out", immediateRender: false },
+        2.98
+      );
+      tl.fromTo(
+        "#s3-hl",
+        { scale: 1.12 },
+        { scale: 1, duration: 0.2, ease: "back.out(1.4)", immediateRender: false },
+        3.14
+      );
+      tl.to("#s3-chip", { opacity: 1, duration: 0.22, ease: "power3.out" }, 3.25);
+
+      // Whip smear exit right->left (5.84s -> 6.08s)
+      tl.to(
+        "#s3-right",
+        { x: -180, opacity: 0, filter: "blur(16px)", duration: 0.24, ease: "power3.in" },
+        5.84
+      );
+
+      window.__timelines["s3_call"] = tl;
+    })();
+  </script>
+</template>

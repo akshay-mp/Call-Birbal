@@ -1,0 +1,182 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0f5c4d;
+      font-family: "Inter", sans-serif;
+    }
+    .s5-clock-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #0f5c4d;
+      color: #ffffff;
+      z-index: 2;
+    }
+    .s5-kicker {
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      color: #fff3b0;
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+    }
+    .s5-clock-window {
+      position: relative;
+      width: 1200px;
+      height: 220px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .s5-time {
+      font-family: "Space Mono", monospace;
+      font-size: 178px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: #ffffff;
+    }
+    .s5-ring-banner {
+      margin-top: 34px;
+      background: #fff3b0;
+      color: #1a2621;
+      border-radius: 999px;
+      padding: 20px 44px;
+      font-family: "Outfit", sans-serif;
+      font-size: 40px;
+      font-weight: 800;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .s5-proof-stage {
+      position: absolute;
+      inset: 0;
+      background: #f6f3ec;
+      padding: 56px 96px;
+      z-index: 5;
+    }
+    .s5-proof-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      color: #1a2621;
+      margin-bottom: 26px;
+    }
+    .s5-duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      height: 820px;
+    }
+    .s5-frame {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid #dfd8ca;
+      background: #ffffff;
+      box-shadow: 0 24px 55px rgba(26, 38, 33, 0.14);
+      display: flex;
+      flex-direction: column;
+    }
+    .s5-frame-cap {
+      padding: 14px 22px;
+      background: #1a2621;
+      color: #ffffff;
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .s5-frame img {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      object-fit: contain;
+      object-position: top center;
+      background: #f6f3ec;
+      display: block;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s5_reminder" data-width="1920" data-height="1080">
+    <!-- Part A: 08:29 -> 08:30 IST Clock Flip -->
+    <div id="s5-clock-clip" class="clip" data-start="0" data-duration="3.1" data-track-index="1" data-beat="clock-ring" style="position:absolute; inset:0; z-index:2;">
+      <div class="s5-clock-stage" id="s5-clock-stage">
+        <div class="s5-kicker">AUTOMATIC IST REMINDER CALL</div>
+        <div class="s5-clock-window">
+          <div class="s5-time" id="s5-t1" style="position:absolute;">08:29 IST</div>
+          <div class="s5-time" id="s5-t2" style="position:absolute;">08:30 IST</div>
+        </div>
+        <div class="s5-ring-banner" id="s5-banner">Calling Lakshmi · Morning BP tablet</div>
+      </div>
+    </div>
+
+    <!-- Part B: Real Reminders + Call History Proof -->
+    <div id="s5-proof-clip" class="clip" data-start="2.7" data-duration="4.5" data-track-index="2" data-beat="reminder-proof" data-hold style="position:absolute; inset:0; z-index:5;">
+      <div class="s5-proof-stage" id="s5-proof-stage">
+        <div class="s5-proof-title">Retries if missed · Every call logged for the family</div>
+        <div class="s5-duo">
+          <div class="s5-frame" id="s5-f1">
+            <div class="s5-frame-cap">Reminders · Answered ✓</div>
+            <img src="assets/ui/portal_reminders.png" alt="Real Birbal Reminders screen" />
+          </div>
+          <div class="s5-frame" id="s5-f2">
+            <div class="s5-frame-cap">Call History · Resolved</div>
+            <img src="assets/ui/portal_calls.png" alt="Real Birbal Call History transcript screen" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Clock flip 08:29 -> 08:30 IST
+    tl.fromTo(
+      "#s5-t1",
+      { y: 0, opacity: 1 },
+      { y: -210, opacity: 0, duration: 0.35, ease: "power3.in" },
+      0.55
+    );
+    tl.fromTo(
+      "#s5-t2",
+      { y: 210, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.42, ease: "expo.out" },
+      0.62
+    );
+    tl.fromTo(
+      "#s5-banner",
+      { opacity: 0, scale: 0.85, y: 20 },
+      { opacity: 1, scale: 1.0, y: 0, duration: 0.4, ease: "back.out(1.4)" },
+      0.95
+    );
+
+    // Reveal real portal proof
+    tl.fromTo(
+      "#s5-proof-stage",
+      { clipPath: "inset(100% 0% 0% 0%)" },
+      { clipPath: "inset(0% 0% 0% 0%)", duration: 0.48, ease: "power2.inOut" },
+      2.72
+    );
+    tl.fromTo(
+      "#s5-f1",
+      { opacity: 0, y: 36 },
+      { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" },
+      2.95
+    );
+    tl.fromTo(
+      "#s5-f2",
+      { opacity: 0, y: 36 },
+      { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" },
+      3.15
+    );
+
+    window.__timelines["s5_reminder"] = tl;
+  </script>
+</template>
