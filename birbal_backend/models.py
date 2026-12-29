@@ -117,6 +117,11 @@ class AnswerResponse(BaseModel):
     answer: str
 
 
+class ScheduleReminderResponse(BaseModel):
+    answer: str
+    confirmation: str
+
+
 class DiyStepperResponse(BaseModel):
     steps: list[str]
     total_steps: int

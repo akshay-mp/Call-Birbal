@@ -15,9 +15,9 @@ from urllib.parse import quote
 from birbal_backend.config import Settings
 from birbal_backend.llm import LLMError
 from birbal_backend.models import (
-    AnswerResponse,
     Reminder,
     ReminderOccurrence,
+    ScheduleReminderResponse,
     parse_schedule_reminder_payload,
 )
 from birbal_backend.outbound import OutboundCallError
@@ -387,7 +387,7 @@ async def _run_schedule_reminder_voice(
     store: Any,
     llm_client: LLMProtocol,
     settings: Settings,
-) -> AnswerResponse:
+) -> ScheduleReminderResponse:
     parsed = parse_schedule_reminder_payload(payload)
     if not parsed.reminder_text:
         raise ToolFailureError(400, "missing_reminder", "Please tell me what to remind you about.")
@@ -492,7 +492,7 @@ async def _run_schedule_reminder_voice(
         confirmation = (
             f"Done, I will call you at {format_ist_epoch(next_epoch)} to remind you: {message}."
         )
-    return AnswerResponse(answer=confirmation)
+    return ScheduleReminderResponse(answer=confirmation, confirmation=confirmation)
 
 
 async def handle_schedule_reminder_voice(
@@ -500,7 +500,7 @@ async def handle_schedule_reminder_voice(
     store: Any,
     llm_client: LLMProtocol,
     settings: Settings | None = None,
-) -> AnswerResponse:
+) -> ScheduleReminderResponse:
     cfg = settings or Settings()
     try:
         return await asyncio.wait_for(

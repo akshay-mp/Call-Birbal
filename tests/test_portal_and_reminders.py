@@ -418,7 +418,9 @@ async def test_elder_voice_schedule_reminder_tool(tmp_path: Path) -> None:
                 },
             )
             assert r.status_code == 200
-            assert "8:30 PM" in r.json()["answer"]
+            body = r.json()
+            assert "8:30 PM" in body["answer"]
+            assert body["confirmation"] == body["answer"]
 
             rems = await store.list_reminders("+919876543210")
             assert len(rems) == 1

@@ -39,6 +39,7 @@ from birbal_backend.models import (
     PortalLoginRequest,
     Reminder,
     ResetQuotaRequest,
+    ScheduleReminderResponse,
     TestVaultQueryRequest,
     UpdateReminderRequest,
     UpsertUserRequest,
@@ -294,10 +295,10 @@ def create_app(
 
     @app.post(
         "/tools/schedule-reminder",
-        response_model=AnswerResponse,
+        response_model=ScheduleReminderResponse,
         dependencies=[Depends(require_tool_key)],
     )
-    async def schedule_reminder_voice(request: Request) -> AnswerResponse:
+    async def schedule_reminder_voice(request: Request) -> ScheduleReminderResponse:
         payload = await _read_json_dict(request)
         return await handle_schedule_reminder_voice(
             payload,
