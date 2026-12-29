@@ -13,9 +13,9 @@ from httpx import ASGITransport, AsyncClient
 
 from birbal_backend.app import create_app
 from birbal_backend.config import Settings
-from birbal_backend.models import Reminder, UserProfile
+from birbal_backend.models import CallAnalyticsRecord, Reminder, UserProfile
 from birbal_backend.ocr import SarvamDocumentAIClient
-from birbal_backend.phone import IST
+from birbal_backend.phone import IST, mask_phone_last4
 from birbal_backend.reminders import (
     compute_next_run_epoch,
     dispatch_due_reminders,
@@ -419,3 +419,59 @@ async def test_elder_voice_schedule_reminder_tool(tmp_path: Path) -> None:
             assert len(rems) == 1
             assert rems[0].created_by == "elder_voice"
             assert rems[0].time_ist == "20:30"
+
+
+async def test_portal_analytics_masks_phone_last4_and_clear_analytics(tmp_path: Path) -> None:
+    assert mask_phone_last4("+919876543210") == "••••••••3210"
+    assert mask_phone_last4("1234") == "1234"
+    assert mask_phone_last4("") == ""
+
+    store = SqliteStore(data_dir=str(tmp_path))
+    await store.save_analytics(
+        CallAnalyticsRecord(
+            dedupe_id="call-mask-1",
+            deployment_id="dep-test-1",
+            caller_number="+919876543210",
+            normalized_phone="+919876543210",
+            date_ist="2026-12-29",
+            duration_seconds=42.0,
+            primary_topic="vault_query",
+            call_resolved=True,
+            call_summary="Answered dosage question.",
+            variables={"caller_number": "+919876543210"},
+        )
+    )
+
+    settings = Settings(
+        _env_file=None,
+        TOOL_API_KEY="tk",
+        ADMIN_API_KEY="ak",
+        PORTAL_PASSCODE="123456",
+    )
+    app = create_app(
+        settings=settings,
+        store=store,
+        llm_client=FakeLLM(),
+        search_client=FakeSearch(),
+    )
+    async with app.router.lifespan_context(app):
+        transport = ASGITransport(app=app)
+        async with AsyncClient(transport=transport, base_url="http://test") as ac:
+            r_get = await ac.get("/portal/analytics", headers={"X-Admin-Key": "ak"})
+            assert r_get.status_code == 200
+            body_text = r_get.text
+            assert "987654" not in body_text
+            data = r_get.json()
+            assert data["count"] == 1
+            rec = data["records"][0]
+            assert rec["normalized_phone"] == "••••••••3210"
+            assert rec["caller_number"] == "••••••••3210"
+            assert rec["variables"]["caller_number"] == "••••••••3210"
+
+            r_del = await ac.delete("/admin/analytics", headers={"X-Admin-Key": "ak"})
+            assert r_del.status_code == 200
+            assert r_del.json() == {"deleted_count": 1}
+
+            r_after = await ac.get("/portal/analytics", headers={"X-Admin-Key": "ak"})
+            assert r_after.status_code == 200
+            assert r_after.json() == {"count": 0, "records": []}

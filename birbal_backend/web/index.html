@@ -314,6 +314,15 @@
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     }
+    function maskPhone(p) {
+      const s = String(p ?? "").trim();
+      if (!s) return "Unknown";
+      if (s.includes("•")) return s;
+      const digits = s.replace(/\D/g, "");
+      if (!digits) return "Unknown";
+      if (digits.length <= 4) return digits;
+      return "•".repeat(digits.length - 4) + digits.slice(-4);
+    }
     function highlightNumbers(s) {
       return esc(s).replace(/(\d+(?:,\d{2,3})*(?:\.\d+)?(?:\s*(?:mg|mcg|ml|g|gm|kg|tab|tablet|tablets|rs\.?|iu|%))?)/gi, '<span class="hl-num">$1</span>');
     }
@@ -595,7 +604,7 @@
         const turns = Array.isArray(c.transcript) ? c.transcript.map(t => `<div class="turn"><strong>${esc(t.role || "speaker")}:</strong> ${esc(t.en_text || t.text || JSON.stringify(t))}</div>`).join("") : "";
         return `<div class="card">
           <div class="between">
-            <strong>${esc(c.normalized_phone || c.caller_number || "Unknown")} · ${esc(c.date_ist)}</strong>
+            <strong>${esc(maskPhone(c.normalized_phone || c.caller_number))} · ${esc(c.date_ist)}</strong>
             <div class="row">
               <span class="badge badge-neutral">${esc(c.primary_topic || "call")}</span>
               <span class="badge ${c.call_resolved ? "badge-ok" : "badge-warn"}">${c.call_resolved ? "Resolved" : "Open"}</span>

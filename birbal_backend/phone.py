@@ -34,6 +34,18 @@ def normalize_phone(raw: str | None) -> str:
     return f"+{digits}"
 
 
+def mask_phone_last4(raw: str | None) -> str:
+    """Mask all digits except the last 4 (e.g. +919876543210 -> ••••••••3210)."""
+    if not raw:
+        return ""
+    digits = _NON_DIGIT.sub("", str(raw))
+    if not digits:
+        return ""
+    if len(digits) <= 4:
+        return digits
+    return "•" * (len(digits) - 4) + digits[-4:]
+
+
 def ist_date_str(dt: datetime | None = None) -> str:
     """Return YYYY-MM-DD in IST (Asia/Kolkata)."""
     if dt is None:

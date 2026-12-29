@@ -48,7 +48,7 @@ from birbal_backend.models import (
     VerifyDocumentRequest,
 )
 from birbal_backend.ocr import OCRError, SarvamDocumentAIClient, analyze_document_for_vault
-from birbal_backend.phone import ist_date_str, normalize_phone
+from birbal_backend.phone import ist_date_str, mask_phone_last4, normalize_phone
 from birbal_backend.portal_auth import (
     SESSION_COOKIE_NAME,
     SESSION_TTL_SECONDS,
@@ -113,6 +113,21 @@ async def _read_json_dict(request: Request) -> dict[str, Any]:
 def _serialize_reminder(rem: Reminder) -> dict[str, Any]:
     data = rem.model_dump()
     data["next_run_ist"] = format_ist_epoch(rem.next_run_at_epoch)
+    return data
+
+
+def _mask_analytics_record(record: Any) -> dict[str, Any]:
+    data = record.model_dump()
+    if data.get("normalized_phone"):
+        data["normalized_phone"] = mask_phone_last4(str(data["normalized_phone"]))
+    if data.get("caller_number"):
+        data["caller_number"] = mask_phone_last4(str(data["caller_number"]))
+    if isinstance(data.get("variables"), dict):
+        masked_vars = dict(data["variables"])
+        for key in ("caller_number", "user_phone_number", "phone"):
+            if masked_vars.get(key):
+                masked_vars[key] = mask_phone_last4(str(masked_vars[key]))
+        data["variables"] = masked_vars
     return data
 
 
@@ -723,7 +738,12 @@ def create_app(
     @app.get("/portal/analytics", dependencies=[Depends(require_portal_auth)])
     async def portal_analytics(limit: int = Query(default=50, ge=1, le=200)) -> dict[str, Any]:
         records = await app_store.list_analytics(limit=limit)
-        return {"count": len(records), "records": [r.model_dump() for r in records]}
+        return {"count": len(records), "records": [_mask_analytics_record(r) for r in records]}
+
+    @app.delete("/portal/analytics", dependencies=[Depends(require_portal_auth)])
+    async def portal_clear_analytics() -> dict[str, Any]:
+        deleted = await app_store.clear_analytics() if hasattr(app_store, "clear_analytics") else 0
+        return {"deleted_count": deleted}
 
     # --- Admin endpoints (X-Admin-Key) ---
     @app.post("/admin/reminders/dispatch-due", dependencies=[Depends(require_admin_key)])
@@ -790,6 +810,11 @@ def create_app(
     async def admin_list_analytics(limit: int = Query(default=50, ge=1, le=200)) -> dict[str, Any]:
         records = await app_store.list_analytics(limit=limit)
         return {"count": len(records), "records": [r.model_dump() for r in records]}
+
+    @app.delete("/admin/analytics", dependencies=[Depends(require_admin_key)])
+    async def admin_clear_analytics() -> dict[str, Any]:
+        deleted = await app_store.clear_analytics() if hasattr(app_store, "clear_analytics") else 0
+        return {"deleted_count": deleted}
 
     @app.post("/admin/quota/reset", dependencies=[Depends(require_admin_key)])
     async def admin_reset_quota(req: ResetQuotaRequest) -> dict[str, Any]:

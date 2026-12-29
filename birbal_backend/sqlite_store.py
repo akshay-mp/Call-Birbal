@@ -635,6 +635,15 @@ class SqliteStore:
             ).fetchall()
         return [CallAnalyticsRecord.model_validate_json(r["payload_json"]) for r in rows]
 
+    async def clear_analytics(self) -> int:
+        async with self._lock:
+            cur = self._conn.execute("DELETE FROM analytics")
+            self._conn.commit()
+            deleted = cur.rowcount
+        if deleted:
+            await self._maybe_commit()
+        return deleted
+
     # --- Web Cache ---
     async def get_cached_web_answer(self, cache_key: str) -> str | None:
         async with self._lock:
