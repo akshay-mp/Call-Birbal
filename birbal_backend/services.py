@@ -36,6 +36,20 @@ from birbal_backend.storage import Store
 
 logger = logging.getLogger("birbal.services")
 _WS_RE = re.compile(r"\s+")
+_DOSAGE_IN_MSG_RE = re.compile(r"\b\d+(?:\.\d+)?\s*(?:mg|mcg|ml|gm|g|iu)\b", re.IGNORECASE)
+
+
+def _format_spoken_reminder(title: str, message: str) -> str:
+    """Ensure the spoken reminder always names the tablet/medicine when omitted from message."""
+    t = (title or "").strip()
+    m = (message or "").strip()
+    if not m:
+        return t
+    if not t:
+        return m
+    if _DOSAGE_IN_MSG_RE.search(m) or t.lower() in m.lower():
+        return m
+    return f"{t}: {m}"
 
 
 class LLMProtocol(Protocol):
@@ -140,15 +154,17 @@ async def handle_on_start(
     }
     if active_occ is not None and active_rem is not None:
         greet_name = f" {caller_name}" if caller_name else ""
+        spoken_reminder = _format_spoken_reminder(active_rem.title, active_rem.message)
+        end_punct = "" if spoken_reminder.endswith((".", "!", "?")) else "."
         agent_vars["quota_exceeded"] = "false"
         agent_vars["call_purpose"] = "reminder"
         agent_vars["reminder_title"] = str(active_rem.title)
-        agent_vars["reminder_message"] = str(active_rem.message)
+        agent_vars["reminder_message"] = spoken_reminder
         agent_vars["occurrence_id"] = str(active_occ.occurrence_id)
         agent_vars["reminder_id"] = str(active_rem.reminder_id)
         agent_vars["opening_greeting"] = (
             f"Namaskara{greet_name}, this is Birbal calling with your medicine reminder: "
-            f"{active_rem.message} Have you taken your tablets?"
+            f"{spoken_reminder}{end_punct} Have you taken your tablets?"
         )
 
     return OnStartResponse(agent_variables=agent_vars)

@@ -220,7 +220,9 @@ async def analyze_document_for_vault(
         "- cleaned_text: faithful plain text preserving every number, dosage, unit, and date.\n"
         "- suggested_reminders: ONLY if this is a prescription/medication schedule, suggest "
         "appropriate IST call times (breakfast=08:30, lunch=13:30, dinner=20:30, night=21:00); "
-        "otherwise return []."
+        "each reminder message MUST include the exact medicine name and dosage verbatim "
+        "(e.g. 'Take 1 tablet of Tab Dolo 650 mg at night after food for fever'), "
+        "never a generic 'Take 1 tablet'; otherwise return []."
     )
     user_prompt = f"Filename: {filename}\n\nRaw document text:\n{raw_text[:6000]}"
 

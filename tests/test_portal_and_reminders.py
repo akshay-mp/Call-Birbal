@@ -428,6 +428,59 @@ async def test_elder_voice_schedule_reminder_tool(tmp_path: Path) -> None:
             assert rems[0].time_ist == "20:30"
 
 
+async def test_on_start_prepends_tablet_title_when_omitted_from_message(tmp_path: Path) -> None:
+    from birbal_backend.models import ReminderOccurrence
+
+    store = SqliteStore(data_dir=str(tmp_path))
+    await store.upsert_user(
+        UserProfile(
+            phone="+919876543210",
+            caller_name="Rashmi",
+            preferred_language="Kannada",
+        )
+    )
+    rem = Reminder(
+        reminder_id="rem_dolo",
+        phone="+919876543210",
+        title="Dolo 650 Night",
+        message="Take 1 tablet at night after food for fever",
+        recurrence="daily",
+        time_ist="21:00",
+    )
+    await store.upsert_reminder(rem)
+    await store.create_occurrence_if_absent(
+        ReminderOccurrence(
+            occurrence_id="rem_dolo:manual:1",
+            reminder_id="rem_dolo",
+            phone="+919876543210",
+            scheduled_for_ist="2026-12-29 21:00 IST (manual)",
+            status="dialed",
+        )
+    )
+    settings = Settings(_env_file=None, TOOL_API_KEY="tk", ADMIN_API_KEY="ak")
+    app = create_app(
+        settings=settings,
+        store=store,
+        llm_client=FakeLLM(),
+        search_client=FakeSearch(),
+    )
+    async with app.router.lifespan_context(app):
+        transport = ASGITransport(app=app)
+        async with AsyncClient(transport=transport, base_url="http://test") as ac:
+            r = await ac.post(
+                "/hooks/on-start",
+                headers={"X-Tool-Key": "tk"},
+                json={"caller_number": "+919876543210", "call_id": "call-dolo-1"},
+            )
+            assert r.status_code == 200
+            av = r.json()["agent_variables"]
+            assert av["reminder_message"] == (
+                "Dolo 650 Night: Take 1 tablet at night after food for fever"
+            )
+            assert "Dolo 650 Night" in av["opening_greeting"]
+            assert av["opening_greeting"].endswith("fever. Have you taken your tablets?")
+
+
 async def test_portal_analytics_masks_phone_last4_and_clear_analytics(tmp_path: Path) -> None:
     assert mask_phone_last4("+919876543210") == "••••••••3210"
     assert mask_phone_last4("1234") == "1234"
