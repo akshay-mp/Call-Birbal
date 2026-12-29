@@ -52,6 +52,7 @@ class Settings(BaseSettings):
     sarvam_org_id: str = Field(default="", alias="SARVAM_ORG_ID")
     sarvam_workspace_id: str = Field(default="", alias="SARVAM_WORKSPACE_ID")
     sarvam_app_id: str = Field(default="", alias="SARVAM_APP_ID")
+    sarvam_outbound_app_id: str = Field(default="", alias="SARVAM_OUTBOUND_APP_ID")
     sarvam_outbound_app_version: int = Field(default=3, alias="SARVAM_OUTBOUND_APP_VERSION")
     sarvam_connection_id: str = Field(default="", alias="SARVAM_CONNECTION_ID")
     sarvam_agent_phone: str = Field(default="", alias="SARVAM_AGENT_PHONE")

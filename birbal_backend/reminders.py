@@ -165,7 +165,7 @@ def _build_outbound_payload(
 ) -> dict[str, Any]:
     payload: dict[str, Any] = {
         "app_config": {
-            "app_id": settings.sarvam_app_id,
+            "app_id": settings.sarvam_outbound_app_id.strip() or settings.sarvam_app_id,
             "app_version": settings.sarvam_outbound_app_version,
             "connection_config": {
                 "connection_id": settings.sarvam_connection_id,

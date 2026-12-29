@@ -231,6 +231,8 @@ async def test_reminder_dispatch_idempotency_retry_missed_and_quota_exempt(
         ADMIN_API_KEY="ak",
         EXPECTED_DEPLOYMENT_ID="dep-test-123",
         SARVAM_WEBHOOK_ID="wh-test-123",
+        SARVAM_APP_ID="app-inbound-1",
+        SARVAM_OUTBOUND_APP_ID="app-reminder-1",
         APP_BASE_URL="https://birbal.example.modal.run",
     )
 
@@ -257,6 +259,7 @@ async def test_reminder_dispatch_idempotency_retry_missed_and_quota_exempt(
     stats1 = await dispatch_due_reminders(store, fake_outbound, settings, now_dt=due_dt)
     assert stats1["dialed"] == 1
     assert len(dialed) == 1
+    assert dialed[0]["app_config"]["app_id"] == "app-reminder-1"
     assert dialed[0]["user_config"] == {"user_phone_number": "+919876543210"}
     assert "webhook_id" not in dialed[0]["webhook_config"]
     cb_url = dialed[0]["webhook_config"]["url"]
@@ -293,6 +296,8 @@ async def test_reminder_dispatch_idempotency_retry_missed_and_quota_exempt(
             assert rem_vars["reminder_message"] == "Please take Tab Amlong 5 mg after breakfast."
             assert rem_vars["occurrence_id"] == occ_id
             assert rem_vars["quota_exceeded"] == "false"
+            assert "Lakshmi" in rem_vars["opening_greeting"]
+            assert "Tab Amlong 5 mg" in rem_vars["opening_greeting"]
 
             # Inline outbound callback rejects invalid HMAC signature
             r_bad_sig = await ac.post(

@@ -139,12 +139,17 @@ async def handle_on_start(
         "quota_exceeded": quota_exceeded,
     }
     if active_occ is not None and active_rem is not None:
+        greet_name = f" {caller_name}" if caller_name else ""
         agent_vars["quota_exceeded"] = "false"
         agent_vars["call_purpose"] = "reminder"
         agent_vars["reminder_title"] = str(active_rem.title)
         agent_vars["reminder_message"] = str(active_rem.message)
         agent_vars["occurrence_id"] = str(active_occ.occurrence_id)
         agent_vars["reminder_id"] = str(active_rem.reminder_id)
+        agent_vars["opening_greeting"] = (
+            f"Namaskara{greet_name}, this is Birbal calling with your medicine reminder: "
+            f"{active_rem.message} Have you taken your tablets?"
+        )
 
     return OnStartResponse(agent_variables=agent_vars)
 
